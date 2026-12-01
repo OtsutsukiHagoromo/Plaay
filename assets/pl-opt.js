@@ -223,7 +223,12 @@
         var i = list.findIndex(function (x) { return x.classList.contains('is-on'); });
         var next = list[(Math.max(0, i) + dir + list.length) % list.length];
         next.click();
-        if (next.scrollIntoView) { try { next.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: calm ? 'auto' : 'smooth' }); } catch (err) { /* old browsers */ } }
+        /* Bring the active thumbnail into view by scrolling the thumbnail row only (never the page). */
+        var row = next.parentNode;
+        if (row && row.scrollWidth > row.clientWidth) {
+          var left = next.offsetLeft - row.offsetLeft - (row.clientWidth - next.offsetWidth) / 2;
+          if (row.scrollTo) row.scrollTo({ left: Math.max(0, left), behavior: calm ? 'auto' : 'smooth' }); else row.scrollLeft = left;
+        }
         if (!calm && main.animate) main.animate([{ transform: 'translateX(' + (dir * 40) + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2, .7, .2, 1)' });
         return true;
       }
