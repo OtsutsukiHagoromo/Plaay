@@ -251,6 +251,11 @@
         {%- endif -%}
         {%- if badge_text != blank -%}<span class="plo-badge plo-gal__badge{% if flags contains 'launch' %} plo-badge--launch{% endif %}">{{ badge_text }}</span>{%- endif -%}
         {%- render 'plo-heart', product: product, class: 'plo-gal__heart' -%}
+        {%- comment -%} Previous / next arrows (desktop and phone); swipe and drag also step (assets/pl-opt.js). {%- endcomment -%}
+        {%- if product.images.size > 1 -%}
+          <button type="button" class="plo-gal__nav plo-gal__nav--prev" data-plo-gal-step="-1" aria-label="Previous image">{%- render 'pl-icon', name: 'chev-left', size: 20, stroke: 2.6 -%}</button>
+          <button type="button" class="plo-gal__nav plo-gal__nav--next" data-plo-gal-step="1" aria-label="Next image">{%- render 'pl-icon', name: 'chev-right', size: 20, stroke: 2.6 -%}</button>
+        {%- endif -%}
       </div>
       {%- if product.images.size > 1 -%}
         <div class="plo-gal__thumbs">
@@ -262,7 +267,7 @@
           {%- assign th_n = 1 -%}
           {%- for img in product.images -%}
             {%- assign iid = ',' | append: img.id | append: ',' -%}
-            {%- if img.id == main_img.id or v_imgs contains iid or th_n >= 5 -%}{%- continue -%}{%- endif -%}
+            {%- if img.id == main_img.id or v_imgs contains iid or th_n >= 12 -%}{%- continue -%}{%- endif -%}
             {%- assign th_n = th_n | plus: 1 -%}
             <button type="button" class="plo-gal__th" data-plo-thumb data-src="{{ img | image_url: width: 1000 }}" aria-label="Image {{ th_n }}">
               {{ img | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', widths: '120', sizes: '60px' }}

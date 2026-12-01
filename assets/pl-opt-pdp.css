@@ -319,3 +319,18 @@
 /* Flavour chips showing the Nov 2026 artwork: portrait, whole image, no cream tile. */
 .pl-skin-b .plo-flav__pic.is-full { height: auto; aspect-ratio: 4 / 5; background: transparent; padding: 0; }
 .pl-skin-b .plo-flav__pic.is-full img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+
+/* Gallery arrows (sections/plo-product .plo-gal__nav): round white buttons over the main image. */
+.plo-gal__main { position: relative; }
+.plo-gal__nav { position: absolute; top: 50%; z-index: 3; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-top: -18px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--pl-navy); box-shadow: 0 4px 14px rgba(8, 29, 72, .18); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.plo-gal__nav--prev { left: 10px; }
+.plo-gal__nav--next { right: 10px; }
+.plo-gal__nav:hover { transform: scale(1.06); box-shadow: 0 6px 18px rgba(8, 29, 72, .24); }
+.plo-gal__nav:focus-visible { outline: 2px solid var(--pl-navy); outline-offset: 2px; }
+@media (min-width: 1024px) {
+.plo-gal__nav { width: 44px; height: 44px; margin-top: -22px; }
+.plo-gal__nav--prev { left: 14px; }
+.plo-gal__nav--next { right: 14px; }
+.plo-gal__main { cursor: grab; user-select: none; }
+.plo-gal__main img { -webkit-user-drag: none; }
+}

@@ -223,6 +223,7 @@
         var i = list.findIndex(function (x) { return x.classList.contains('is-on'); });
         var next = list[(Math.max(0, i) + dir + list.length) % list.length];
         next.click();
+        if (next.scrollIntoView) { try { next.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: calm ? 'auto' : 'smooth' }); } catch (err) { /* old browsers */ } }
         if (!calm && main.animate) main.animate([{ transform: 'translateX(' + (dir * 40) + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2, .7, .2, 1)' });
         return true;
       }
@@ -251,6 +252,35 @@
       }
       stage.addEventListener('touchend', end);
       stage.addEventListener('touchcancel', end);
+      /* Arrows. */
+      Array.prototype.forEach.call(stage.querySelectorAll('[data-plo-gal-step]'), function (b) {
+        b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); step(Number(b.getAttribute('data-plo-gal-step'))); });
+      });
+      /* Mouse drag on desktop: same feel and threshold as the touch swipe. */
+      var mx = 0, mdx = 0, mdown = false;
+      stage.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button, a') || thumbs().length < 2) return;
+        mdown = true; mx = e.clientX; mdx = 0; e.preventDefault();
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!mdown) return;
+        mdx = e.clientX - mx;
+        main.style.transition = 'none';
+        main.style.transform = 'translateX(' + mdx * .35 + 'px)';
+      });
+      window.addEventListener('pointerup', function () {
+        if (!mdown) return;
+        mdown = false;
+        main.style.transition = 'transform .2s ease';
+        main.style.transform = '';
+        if (Math.abs(mdx) > 40) step(mdx < 0 ? 1 : -1);
+      });
+      /* Keyboard: left / right arrows while the gallery has focus. */
+      var gal = stage.closest('.plo-gal');
+      if (gal) gal.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      });
     })();
     form.addEventListener('submit', function (e) {
       e.preventDefault();
