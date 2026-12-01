@@ -316,3 +316,6 @@
    artwork edge to edge, no cream tile around it. */
 .pl-skin-b .plo-gal--full .plo-gal__th { height: auto; aspect-ratio: 4 / 5; background: transparent; padding: 0; }
 .pl-skin-b .plo-gal--full .plo-gal__th img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; padding: 0; }
+/* Flavour chips showing the Nov 2026 artwork: portrait, whole image, no cream tile. */
+.pl-skin-b .plo-flav__pic.is-full { height: auto; aspect-ratio: 4 / 5; background: transparent; padding: 0; }
+.pl-skin-b .plo-flav__pic.is-full img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }

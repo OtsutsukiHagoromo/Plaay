@@ -365,7 +365,7 @@
                 {%- capture fname -%}{%- render 'plo-flavour-name', title: f.title, strip: s.strip_words, fallback: s.flavour_fallback -%}{%- endcapture -%}
                 <a class="plo-flav__i{% if f.id == product.id %} is-on{% endif %}" href="{{ f.url }}{% if view != blank %}?view={{ view }}{% endif %}"{% if f.id == product.id %} aria-current="true"{% endif %}>
                   {%- capture fkey -%}{%- render 'plo-photo-key', handle: f.handle -%}{%- endcapture -%}{%- assign fkey = fkey | strip -%}
-                  <span class="plo-flav__pic">{%- if fkey != blank -%}{%- assign ph = 'plo-ph-' | append: fkey | append: '-1.jpg' -%}<img src="{{ ph | asset_img_url: '160x' }}" alt="" loading="lazy" width="80" height="100" class="is-photo">{%- elsif f.featured_image -%}{{ f.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', widths: '120', sizes: '60px' }}{%- endif -%}</span>
+                  <span class="plo-flav__pic{% if f.featured_image and f.featured_image.aspect_ratio < 0.95 %} is-full{% endif %}">{%- if fkey != blank -%}{%- assign ph = 'plo-ph-' | append: fkey | append: '-1.jpg' -%}<img src="{{ ph | asset_img_url: '160x' }}" alt="" loading="lazy" width="80" height="100" class="is-photo">{%- elsif f.featured_image -%}{{ f.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', widths: '120', sizes: '60px' }}{%- endif -%}</span>
                   <span class="plo-flav__n">{{ fname }}</span>
                 </a>
               {%- endfor -%}
