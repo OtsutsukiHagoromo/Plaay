@@ -241,7 +241,10 @@
         </div>
       </div>
     {%- else -%}
-    <div class="plo-gal" style="--tint: {{ tint }};">
+    {%- comment -%} Finished 4:5 artwork fills the gallery as designed (no tint); square cut-out packshots keep the tinted frame. {%- endcomment -%}
+    {%- assign g_full = false -%}
+    {%- if main_img and main_img.aspect_ratio < 0.95 -%}{%- assign g_full = true -%}{%- endif -%}
+    <div class="plo-gal{% if g_full %} plo-gal--full{% endif %}" style="--tint: {% if g_full %}#fff{% else %}{{ tint }}{% endif %};">
       <div class="plo-gal__main">
         {%- if main_img -%}
           {{ main_img | image_url: width: 1000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 1024px) 45vw, 80vw', widths: '400, 600, 800, 1000', alt: product.title, class: 'plo-gal__img' }}
@@ -666,7 +669,7 @@
           {%- endif -%}
         </div>
       {%- endif -%}
-      <span class="plo-sticky__pic" style="--tint: {{ tint }};">{%- if pkey != blank -%}{%- assign ph = 'plo-ph-' | append: pkey | append: '-1.jpg' -%}<img src="{{ ph | asset_img_url: '160x' }}" alt="" loading="lazy" width="80" height="100" class="is-photo">{%- elsif main_img -%}{{ main_img | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', data-plo-sticky-img: '' }}{%- endif -%}</span>
+      <span class="plo-sticky__pic" style="--tint: {% if g_full %}#fff{% else %}{{ tint }}{% endif %};">{%- if pkey != blank -%}{%- assign ph = 'plo-ph-' | append: pkey | append: '-1.jpg' -%}<img src="{{ ph | asset_img_url: '160x' }}" alt="" loading="lazy" width="80" height="100" class="is-photo">{%- elsif main_img -%}{{ main_img | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', data-plo-sticky-img: '' }}{%- endif -%}</span>
       {%- liquid
         comment
           Short name (the headline above, without the "70% Dark Chocolate" kicker or the pack size)

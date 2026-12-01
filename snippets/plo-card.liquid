@@ -210,7 +210,11 @@
   endif
 -%}
 <article class="plo-card plo-c3" data-f-prices="{{ f_prices }}" data-f-tags="{{ f_tags }}|"{% if sub_pct > 0 %} data-f-sub{% endif %}{% if range != blank %} data-range="{{ range }}"{% endif %}{% if has_sizes %} data-plo-sizes data-pct="{{ sub_pct }}"{% endif %}>
-  <a class="plo-card__img" href="{{ href }}" tabindex="-1" aria-hidden="true">
+  {%- comment -%} Finished 4:5 artwork (the Nov 2026 image set, portrait) fills the tile as designed; square cut-out packshots keep the cream tile. {%- endcomment -%}
+  {%- assign c_full = false -%}
+  {%- assign c_img0 = v.featured_image | default: product.featured_image -%}
+  {%- if c_img0 and c_img0.aspect_ratio < 0.95 -%}{%- assign c_full = true -%}{%- endif -%}
+  <a class="plo-card__img{% if c_full %} is-full{% endif %}" href="{{ href }}" tabindex="-1" aria-hidden="true">
     {%- if pkey != blank -%}
       {%- assign ph = 'plo-ph-' | append: pkey | append: '-1.jpg' -%}
       <img src="{{ ph | asset_img_url: '600x' }}" srcset="{{ ph | asset_img_url: '300x' }} 300w, {{ ph | asset_img_url: '450x' }} 450w, {{ ph | asset_img_url: '600x' }} 600w, {{ ph | asset_url }} 800w" sizes="(min-width: 1024px) 300px, 46vw" alt="{{ product.title | escape }}" loading="{{ load }}" width="800" height="1000" class="is-photo">
