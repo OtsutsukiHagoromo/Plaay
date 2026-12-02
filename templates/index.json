@@ -603,15 +603,16 @@
         "status": "live",
         "starts": "2026-12-03 00:00",
         "ends": "2026-12-04 00:00",
-        "label": "UAE NATIONAL DAY SALE",
-        "headline": "25% OFF ORDERS ABOVE AED 199",
-        "small_print": "Today only · ends midnight",
+        "label": "",
+        "headline": "25% OFF ON ALL ORDERS ABOVE AED 199",
+        "small_print": "",
         "link": "shopify://collections/shop-all",
         "tilt": false,
-        "ink": "#EF3340",
-        "bg": "#FFFFFF",
+        "ink": "#FFFFFF",
+        "bg": "#00732F",
         "band": "#00732F",
-        "band_ink": "#FFFFFF"
+        "band_ink": "#FFFFFF",
+        "slim": true
       }
     }
   },
