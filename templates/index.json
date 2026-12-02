@@ -601,17 +601,17 @@
       "type": "plo-sale-strip",
       "settings": {
         "status": "live",
-        "starts": "2026-11-22 00:00",
-        "ends": "2026-12-01 00:00:00",
-        "label": "BLACK FRIDAY SALE",
-        "headline": "UP TO 30% OFF",
-        "small_print": "",
+        "starts": "2026-12-03 00:00",
+        "ends": "2026-12-04 00:00",
+        "label": "UAE NATIONAL DAY SALE",
+        "headline": "25% OFF ORDERS ABOVE AED 199",
+        "small_print": "Today only · ends midnight",
         "link": "shopify://collections/shop-all",
         "tilt": false,
-        "ink": "#E8178A",
+        "ink": "#EF3340",
         "bg": "#FFFFFF",
-        "band": "#081D48",
-        "band_ink": "#FFB600"
+        "band": "#00732F",
+        "band_ink": "#FFFFFF"
       }
     }
   },
