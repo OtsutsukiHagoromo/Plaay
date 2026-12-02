@@ -21,7 +21,7 @@
 <div class="pl plo-salestrip{% if s.tilt %} is-tilt{% endif %}{% if s.slim %} is-slim{% endif %}" data-plo-salestrip data-live="{% if s.status == 'live' %}1{% endif %}" data-start="{{ s.starts | escape }}" data-end="{{ s.ends | escape }}" hidden
   style="--sale-ink: {{ s.ink }}; --sale-bg: {{ s.bg }}; --sale-band: {{ s.band }}; --sale-band-ink: {{ s.band_ink }};">
   <a class="plo-salestrip__link" href="{{ s.link | default: '/collections/shop-all' }}">
-    <span class="pl-vh">{{ s.label }}: {{ big | replace: '|', '. ' }}{% if s.small_print != blank %}. {{ s.small_print | replace: '|', '. ' }}{% endif %}</span>
+    <span class="pl-vh">{% if s.label != blank %}{{ s.label }}: {% endif %}{{ big | replace: '|', '. ' }}{% if s.small_print != blank %}. {{ s.small_print | replace: '|', '. ' }}{% endif %}</span>
     <span class="plo-salestrip__big" aria-hidden="true">
       <span class="plo-salestrip__track"{% if lines.size > 1 %} style="animation-duration: {{ secs }}s"{% endif %}>
         {%- for i in (1..6) -%}{%- for ln in lines -%}<span class="plo-salestrip__item">{%- if forloop.first and s.label != blank -%}<em>{{ s.label }}</em>{%- endif -%}{{ ln | strip }}</span><span class="plo-salestrip__dot"></span>{%- endfor -%}{%- endfor -%}
