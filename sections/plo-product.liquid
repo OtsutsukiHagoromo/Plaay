@@ -127,6 +127,8 @@
       assign tint = pair[1] | strip
     endif
   endfor
+  # Dec 2026: one white product surface everywhere (per-product tints kept in settings, unused).
+  assign tint = '#FFFFFF'
 
   assign flavours = nil
   for p in s.flavours_1

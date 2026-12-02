@@ -1399,3 +1399,5 @@ body.pl-skin-b.template-index #main > .shopify-section:nth-child(n+5) { contain-
 /* Product cards are portrait 4:5 everywhere, matching the Nov 2026 artwork, so new images show
    whole (no crop). Old square packshots sit inside the same frame on the cream tile. */
 .pl-skin-b .plo-c3 .plo-card__img { aspect-ratio: 4 / 5; }
+/* Dec 2026: one white surface behind every product image (cards), no cream tile. */
+.pl-skin-b .plo-c3 .plo-card__img { background: #fff; }

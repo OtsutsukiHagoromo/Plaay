@@ -334,3 +334,9 @@
 .plo-gal__main { cursor: grab; user-select: none; }
 .plo-gal__main img { -webkit-user-drag: none; }
 }
+/* Dec 2026: white behind every product image (thumbnails, flavour chips, sticky bar), with a
+   hairline so white tiles still read as tiles on the white page. */
+.pl-skin-b .plo-gal__th, .pl-skin-b .plo-gal--full .plo-gal__th { background: #fff; box-shadow: inset 0 0 0 1px var(--pl-line); }
+.pl-skin-b .plo-gal__th.is-on, .pl-skin-b .plo-gal--full .plo-gal__th.is-on { box-shadow: inset 0 0 0 2px var(--pl-navy); }
+.pl-skin-b .plo-flav__pic, .pl-skin-b .plo-flav__pic.is-full { background: #fff; box-shadow: inset 0 0 0 1px var(--pl-line); }
+.pl-skin-b .plo-sticky__pic { background: #fff; }
