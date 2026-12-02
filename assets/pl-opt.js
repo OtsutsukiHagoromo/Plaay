@@ -97,6 +97,30 @@
     var qty = form.querySelector('[data-plo-qty]');
     var addBtn = form.querySelector('[data-plo-add]');
     var main = root.querySelector('.plo-gal__img');
+    /* Swap the big photo without a flash: load and decode the new file first, then set it and
+       slide it in (dir -1 / 1; 0 = no slide). Fast taps: only the last request is shown. */
+    var swapSeq = 0, galDir = 0;
+    var calmMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function showImage(url, dir) {
+      if (!main || !url) return;
+      var seq = ++swapSeq;
+      var pre = new Image();
+      pre.src = url;
+      var ready = pre.decode ? pre.decode() : new Promise(function (ok) { pre.onload = pre.onerror = ok; });
+      ready.catch(function () {}).then(function () {
+        if (seq !== swapSeq) return;
+        main.removeAttribute('srcset');
+        main.src = url;
+        if (dir && !calmMotion && main.animate) main.animate([{ transform: 'translateX(' + (dir * 40) + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+      });
+    }
+    /* Warm the cache with every gallery photo once the page is idle, so swaps are instant. */
+    (function () {
+      var urls = Array.prototype.map.call(root.querySelectorAll('[data-plo-thumb]'), function (t) { return t.getAttribute('data-src'); }).filter(Boolean);
+      if (urls.length < 2) return;
+      var go = function () { urls.forEach(function (u) { var im = new Image(); im.decoding = 'async'; im.src = u; }); };
+      if (document.readyState === 'complete') setTimeout(go, 800); else window.addEventListener('load', function () { setTimeout(go, 800); });
+    })();
     /* Browsers (Safari, Firefox) restore the last-tapped radio on reload, which would open
        the page on a pack size other than the default and out of step with the hidden variant
        id. Put every choice back to what the page was served with. */
@@ -136,7 +160,7 @@
     function showSizePhoto(r) {
       var img = r.getAttribute('data-img'), th = r.getAttribute('data-thumb');
       if (!img) return;
-      if (main) { main.removeAttribute('srcset'); main.src = img; }
+      showImage(img, 0);
       var vt = root.querySelector('[data-plo-vthumb]');
       if (vt) {
         vt.setAttribute('data-src', img);
@@ -204,8 +228,9 @@
     });
     Array.prototype.forEach.call(root.querySelectorAll('[data-plo-thumb]'), function (t) {
       t.addEventListener('click', function () {
-        if (main) { main.removeAttribute('srcset'); main.src = t.getAttribute('data-src'); }
+        var d = galDir; galDir = 0;
         Array.prototype.forEach.call(root.querySelectorAll('[data-plo-thumb]'), function (x) { x.classList.toggle('is-on', x === t); });
+        showImage(t.getAttribute('data-src'), d);
       });
     });
     /* Swipe on the big photo (galleries without the photo strip): left for the next image, right
@@ -222,6 +247,7 @@
         if (list.length < 2) return false;
         var i = list.findIndex(function (x) { return x.classList.contains('is-on'); });
         var next = list[(Math.max(0, i) + dir + list.length) % list.length];
+        galDir = dir;
         next.click();
         /* Bring the active thumbnail into view by scrolling the thumbnail row only (never the page). */
         var row = next.parentNode;
@@ -229,7 +255,6 @@
           var left = next.offsetLeft - row.offsetLeft - (row.clientWidth - next.offsetWidth) / 2;
           if (row.scrollTo) row.scrollTo({ left: Math.max(0, left), behavior: calm ? 'auto' : 'smooth' }); else row.scrollLeft = left;
         }
-        if (!calm && main.animate) main.animate([{ transform: 'translateX(' + (dir * 40) + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2, .7, .2, 1)' });
         return true;
       }
       stage.addEventListener('touchstart', function (e) {
