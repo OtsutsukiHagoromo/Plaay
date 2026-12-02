@@ -161,4 +161,8 @@
   .plo-salestrip.is-tilt { margin-top: -44px; }
   .plo-salestrip__small span { font-size: 14px; }
 }
+/* Slim strip: one thin band, small type. */
+.plo-salestrip.is-slim .plo-salestrip__big { padding: 9px 0; box-shadow: none; border-bottom: 0; }
+.plo-salestrip.is-slim .plo-salestrip__item, .plo-salestrip.is-slim .plo-salestrip__dot { font-size: clamp(14px, 3.4vw, 18px); letter-spacing: .02em; }
+.plo-salestrip.is-slim .plo-salestrip__track { gap: 18px; padding-left: 18px; }
 @media (prefers-reduced-motion: reduce) { .plo-salestrip__track { animation: none; } }
