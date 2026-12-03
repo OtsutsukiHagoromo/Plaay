@@ -513,7 +513,7 @@
         "settings": {}
       }
     },
-    "sale_kit_enabled": true,
+    "sale_kit_enabled": false,
     "sale_name": "UAE National Day Sale",
     "sale_starts": "2026-12-02T20:00:00Z",
     "sale_ends": "2026-12-04T00:00:00+04:00",
