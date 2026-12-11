@@ -608,8 +608,8 @@
         "small_print": "",
         "link": "shopify://collections/limited-editions",
         "tilt": false,
-        "ink": "#FFB600",
-        "bg": "#081D48",
+        "ink": "#FFFFFF",
+        "bg": "#E8178A",
         "band": "#00732F",
         "band_ink": "#FFFFFF",
         "slim": true
