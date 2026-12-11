@@ -9,7 +9,7 @@
   <div class="plo-wrap">
     {%- render 'plo-head', eyebrow: s.eyebrow, bold: s.heading, light: s.heading_light -%}
     {%- capture sale_on -%}{%- render 'sale-active' -%}{%- endcapture -%}
-    <div class="plo-cats">
+    <div class="plo-cats plo-cats--line">
       {%- for block in section.blocks -%}
         {%- liquid
           assign b = block.settings

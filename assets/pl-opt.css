@@ -1401,3 +1401,7 @@ body.pl-skin-b.template-index #main > .shopify-section:nth-child(n+5) { contain-
 .pl-skin-b .plo-c3 .plo-card__img { aspect-ratio: 4 / 5; }
 /* Dec 2026: one white surface behind every product image (cards), no cream tile. */
 .pl-skin-b .plo-c3 .plo-card__img { background: #fff; }
+
+/* Dec 2026: Shop by Category on white. Tiles keep their layout; white surface, thin Plaay navy outline. */
+.pl-skin-b .plo-cats--line .plo-cat { box-sizing: border-box; background: #fff; border: 1.5px solid var(--pl-navy, #081D48); }
+.pl-skin-b .plo-cats--line .plo-cat--photo .plo-cat__photo { border-radius: inherit; }
