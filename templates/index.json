@@ -323,8 +323,8 @@
             "sub": "6 flavours",
             "url": "/collections/new-chocolate-slabs",
             "product": "new-chocolate-slabs-mix-pack-of-6",
-            "tint": "#fed8b4",
-            "photo_asset": "plo-cat-slabs.jpg",
+            "tint": "#ffffff",
+            "photo_asset": "plo-cat-slabs-w.jpg",
             "photo_pos": "92% 50%",
             "sale_badge": ""
           }
@@ -336,8 +336,8 @@
             "sub": "8 flavours",
             "url": "/collections/chocolate-truffles",
             "product": "truffle-mix",
-            "tint": "#fed8b4",
-            "photo_asset": "plo-cat-truffles.jpg",
+            "tint": "#ffffff",
+            "photo_asset": "plo-cat-truffles-w.jpg",
             "photo_pos": "95% 50%",
             "sale_badge": ""
           }
@@ -349,8 +349,8 @@
             "sub": "5 flavours",
             "url": "/collections/chocolate-bars",
             "product": "salted-caramel-bar-x12",
-            "tint": "#fed8b4",
-            "photo_asset": "plo-cat-bars.jpg",
+            "tint": "#ffffff",
+            "photo_asset": "plo-cat-bars-w.jpg",
             "photo_pos": "80% 50%",
             "sale_badge": ""
           }
@@ -362,8 +362,8 @@
             "sub": "Try everything",
             "url": "/collections/variety-packs",
             "product": "og-plaayer-pack",
-            "tint": "#fed8b4",
-            "photo_asset": "plo-cat-packs.jpg",
+            "tint": "#ffffff",
+            "photo_asset": "plo-cat-packs-w.jpg",
             "photo_pos": "95% 50%",
             "sale_badge": ""
           }
@@ -374,7 +374,7 @@
             "title": "Build your own mix",
             "sub": "Pick any 6+ truffles & slabs. Every flavour your call.",
             "url": "/products/build-your-own-mix",
-            "tint": "#fff0c4",
+            "tint": "#ffffff",
             "photo_asset": "pl-mix-cutout.png",
             "photo_pos": "50% 50%",
             "wide": true,
