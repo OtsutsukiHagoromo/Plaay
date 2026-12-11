@@ -600,16 +600,16 @@
     "sale_strip": {
       "type": "plo-sale-strip",
       "settings": {
-        "status": "off",
-        "starts": "2026-12-03 00:00",
-        "ends": "2026-12-04 00:00",
+        "status": "live",
+        "starts": "2026-12-11 09:30",
+        "ends": "2026-12-15 00:00",
         "label": "",
-        "headline": "25% OFF ON ALL ORDERS ABOVE AED 199",
+        "headline": "20% OFF LIMITED EDITION TRUFFLES · TILL 14 DEC",
         "small_print": "",
-        "link": "shopify://collections/shop-all",
+        "link": "shopify://collections/limited-editions",
         "tilt": false,
-        "ink": "#FFFFFF",
-        "bg": "#00732F",
+        "ink": "#FFB600",
+        "bg": "#081D48",
         "band": "#00732F",
         "band_ink": "#FFFFFF",
         "slim": true
