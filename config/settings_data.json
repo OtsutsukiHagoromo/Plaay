@@ -513,11 +513,11 @@
         "settings": {}
       }
     },
-    "sale_kit_enabled": false,
-    "sale_name": "Limited Edition Sale",
-    "sale_starts": "2026-12-11T05:36:00Z",
-    "sale_ends": "2026-12-15T00:00:00+04:00",
-    "sale_ends_label": "14 Dec",
+    "sale_kit_enabled": true,
+    "sale_name": "Christmas Sale",
+    "sale_starts": "2026-12-15T20:00:00Z",
+    "sale_ends": "2026-12-24T00:00:00+04:00",
+    "sale_ends_label": "23 Dec",
     "sale_tier_a_handles": "",
     "sale_tier_a_pct": 0,
     "sale_tier_b_handles": "",
@@ -528,10 +528,10 @@
     "sale_tier_d_pct": 0,
     "sale_variant_pcts": "",
     "sale_row_tiers": "",
-    "sale_default_pct": 0,
-    "sale_min_spend": 0,
-    "sale_badge": "Limited Edition",
-    "sale_note_text": "20% off Limited Edition truffles"
+    "sale_default_pct": 25,
+    "sale_min_spend": 249,
+    "sale_badge": "Christmas Sale",
+    "sale_note_text": ""
   },
   "platform_customizations": {
     "custom_css": [
