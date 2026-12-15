@@ -513,13 +513,13 @@
         "settings": {}
       }
     },
-    "sale_kit_enabled": true,
+    "sale_kit_enabled": false,
     "sale_name": "Limited Edition Sale",
     "sale_starts": "2026-12-11T05:36:00Z",
     "sale_ends": "2026-12-15T00:00:00+04:00",
     "sale_ends_label": "14 Dec",
-    "sale_tier_a_handles": "coffee-date-chocolate-truffles-60g-copy,plaay-karak-chocolate-truffles-2-x-60g,mexican-chilli-chocolate-truffles-2-x-60g",
-    "sale_tier_a_pct": 20,
+    "sale_tier_a_handles": "",
+    "sale_tier_a_pct": 0,
     "sale_tier_b_handles": "",
     "sale_tier_b_pct": 0,
     "sale_tier_c_handles": "",
