@@ -1,4 +1,5 @@
 // One-off store operations for the PlaayNow packaging QR, behind a secret key (OPS_KEY).
+// The /api/ops route is removed between uses: add api/ops.js (GET -> handleOps) back, with a fresh OPS_KEY, to use it again.
 // The QR printed on the boxes opens https://shopplaay.com/plaaynow. That path is a Shopify URL
 // redirect, so only its target ever changes. This module can read redirects and discounts, and
 // create the /plaaynow redirect if it doesn't exist yet. It never edits or deletes anything.
