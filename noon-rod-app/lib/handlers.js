@@ -3,6 +3,7 @@ import { addImage, createListing, LISTINGS, readProduct, setStock } from './list
 
 import crypto from 'node:crypto';
 import { TAGS } from './config.js';
+import { boxProblems } from './byob.js';
 import { cancelDispatch, dispatchOrder } from './dispatch.js';
 import { defaultDeliveryMode, isExpressOrder, normalizePhone } from './mapping.js';
 import { connectWebhooks, createManualOrder, createTestOrder, getConnection } from './setup.js';
@@ -49,6 +50,13 @@ export async function handleShopifyWebhook(request, d) {
 
   switch (topic) {
     case 'orders/create': {
+      // A Build Your Own Mix piece without its box (no flavours, or under 6 pieces): flag it so
+      // the team calls the customer before packing.
+      const boxIssues = boxProblems(payload.line_items);
+      if (boxIssues.length) {
+        await d.shopify.addTags(payload.id, [TAGS.byobIncomplete]).catch((e) => d.log?.warn?.(`could not tag ${payload.name}: ${e.message}`));
+        d.log?.warn?.(`${payload.name}: Build Your Own Mix problem: ${boxIssues.join('; ')}`);
+      }
       // REST payload -> the fields isExpressOrder reads.
       const line = payload.shipping_lines?.[0];
       const lineItems = { nodes: (payload.line_items || []).map((li) => ({

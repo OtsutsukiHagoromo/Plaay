@@ -198,11 +198,15 @@ test('checkout uses the website pin when the typed address is the same place, el
   const byKm = (pinKm) => ({ ...geo(), drivingKm: async (_w, p) => (Math.abs(p.lat - 25.087) < 0.001 ? pinKm : 18.7), geocode: async () => null });
   const withPin = { ...rate('Dubai Marina', 'Dubai'), items: [{ price: 12000, quantity: 1, product_id: 9100000000001, properties: { _plx: '1', _plx_pin: pinFar } }] };
   assert.deepEqual(await checkoutRates(withPin, wedAfternoon, sOn, byKm(21.4)), []);
-  // Same pin, but it is inside the limit: Express.
-  assert.equal((await checkoutRates(withPin, wedAfternoon, sOn, byKm(19.2)))[0].service_code, 'plaay-express');
-  // No pin at all (e.g. Apple Pay): the typed text decides, Express still offered in range.
+  // Same pin, but it is inside the limit (19 km, a km short of noon's 20): Express.
+  assert.equal((await checkoutRates(withPin, wedAfternoon, sOn, byKm(18.6)))[0].service_code, 'plaay-express');
+  assert.deepEqual(await checkoutRates(withPin, wedAfternoon, sOn, byKm(19.2)), []);
+  // No pin at all (e.g. Apple Pay): Marina's centre is 18.7 km, too close to the limit to trust
+  // a typed address there, so no Express without the pin.
   const noPin = rate('Dubai Marina', 'Dubai', { price: 12000 });
-  assert.equal((await checkoutRates(noPin, wedAfternoon, sOn, byKm(21.4)))[0].service_code, 'plaay-express');
+  assert.deepEqual(await checkoutRates(noPin, wedAfternoon, sOn, byKm(21.4)), []);
+  // ...but an area well inside the limit (Motor City, 16.6 km) still gets Express without a pin.
+  assert.equal((await checkoutRates(rate('Motor City', 'Dubai', { price: 12000 }), wedAfternoon, sOn, geo()))[0].service_code, 'plaay-express');
   // A pin from a different place (Deira typed, Motor City pinned): the typed address is judged.
   const other = { ...rate('Deira City Centre', 'Dubai'), items: [{ price: 12000, quantity: 1, product_id: 9100000000001, properties: { _plx: '1', _plx_pin: '25.0450,55.2380' } }] };
   const deira = { ...geo(), geocode: async () => ({ lat: 25.2526, lng: 55.3309 }), drivingKm: async (_w, p) => (p.lat > 25.2 ? 34 : 16) };
@@ -228,7 +232,7 @@ test('free Express (AED 199+) is judged after discount codes', async () => {
 test('search suggestions carry a quick speed: Ajman standard, near the warehouse Express, edge unknown', async () => {
   const { quickTier } = await import('../lib/express.js');
   assert.equal(quickTier({ lat: 25.40, lng: 55.48 }, off4), 'standard'); // Ajman
-  assert.equal(quickTier({ lat: 25.047, lng: 55.238 }, off4), 'express'); // Motor City
+  assert.equal(quickTier({ lat: 25.0, lng: 55.16 }, off4), 'express'); // Dubai Investments Park 1
   assert.equal(quickTier({ lat: 25.27, lng: 55.33 }, off4), 'standard'); // Deira
   const marina = areaList(off4).find((a) => a.name === 'Dubai Marina');
   assert.equal(quickTier({ lat: marina.lat, lng: marina.lng }, off4), null); // near the limit
@@ -249,4 +253,24 @@ test('dashboard status: live in hours, closed after the cutoff (automatic), time
   assert.equal(p.state, 'paused');
   assert.match(p.text, /until today 3 pm, then back on by itself/);
   assert.match(expressStatus({ ...off4, paused: true }, mon2pm).text, /until someone turns it back on/);
+});
+
+test('#21174: a typed Damac Hills 2 address gets no Express without a pin; with a pin the road distance decides', async () => {
+  const sOn = { ...off4, checkout: 'on' };
+  // Centre 16.5 km, but the community sprawls: noon measured 25.25 km to the house.
+  const typed = rate('Coursetia 19, Damac Hills 2 Al Qudra', 'Dubai', { price: 12000 });
+  assert.deepEqual(await checkoutRates(typed, wedAfternoon, sOn, geo()), []);
+  const pinned = (km) => ({ ...typed, items: [{ price: 12000, quantity: 1, product_id: 9100000000001, properties: { _plx: '1', _plx_pin: '24.9860,55.3210' } }] });
+  const road = (km) => ({ ...geo(), drivingKm: async () => km });
+  assert.deepEqual(await checkoutRates(pinned(), wedAfternoon, sOn, road(25.2)), []);
+  assert.equal((await checkoutRates(pinned(), wedAfternoon, sOn, road(17.5)))[0].service_code, 'plaay-express');
+});
+
+test('a point looked up from typed text is judged like a typed area, not like an exact pin', async () => {
+  const { checkoutPlace } = await import('../lib/express.js');
+  const sOn = { ...off4, checkout: 'on' };
+  const g = { ...geo(), geocode: async () => ({ lat: 25.06, lng: 55.25 }), drivingKm: async () => 18.2 };
+  const p = await checkoutPlace({ country: 'AE', province: 'DU' }, 'Villa 12, Some Unlisted Street, Dubai', [], sOn, g);
+  assert.equal(p.tier, 'standard');
+  assert.equal(p.needsPin, true);
 });

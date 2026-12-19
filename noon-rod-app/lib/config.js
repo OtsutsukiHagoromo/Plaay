@@ -44,6 +44,7 @@ export const TAGS = {
   undelivered: 'noon-undelivered',
   cancelled: 'noon-cancelled',
   outOfRange: 'express-out-of-range', // set by the app: Express chosen beyond the limit
+  byobIncomplete: 'byob-incomplete', // set by the app: a Build Your Own Mix piece without its box (no flavours, or under 6 pieces)
   nextRun: 'express-next-run', // set by the app: Express order placed after the day's last run
 };
 

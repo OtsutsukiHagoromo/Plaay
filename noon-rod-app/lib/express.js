@@ -172,13 +172,31 @@ export const AREA_KM = {
   'al-nahda-dubai': 53.2,
 };
 
+// Communities that sprawl over many km: a typed address there says little about the road
+// distance (#21174 was "Damac Hills 2", 16.5 km to the centre and 25.3 km by noon's measure), so
+// Express needs the exact pin in these.
+export const SPREAD_AREAS = new Set(['damac-hills-2', 'dubai-south', 'jebel-ali', 'arabian-ranches-3', 'villanova-serena', 'tilal-al-ghaf']);
+
+// Is a place placed only by its typed address safely inside Express range without a pin?
+export function unpinnedOk(place, s = expressSettings()) {
+  if (!place || place.tier !== 'express') return false;
+  if (place.measured || place.pinned) return true;
+  if (SPREAD_AREAS.has(place.id)) return false;
+  return place.km != null && place.km <= s.unpinnedMaxKm;
+}
+
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const norm = (s) => ` ${String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
 
 export function expressSettings(env = process.env) {
   return {
     warehouse: { lat: Number(env.WAREHOUSE_LAT || 24.9811042), lng: Number(env.WAREHOUSE_LNG || 55.2066267) },
-    expressMaxKm: Number(env.EXPRESS_MAX_KM || 20),
+    // noon refuses riders beyond 20 km for our account (by its own road distance, which can run
+    // longer than ours), so Express stops a kilometre short of that.
+    expressMaxKm: Number(env.EXPRESS_MAX_KM || 19),
+    // Without an exact pin, checkout only trusts an address's area when its centre is this close:
+    // a typed address can be anywhere in its community, several km from the centre.
+    unpinnedMaxKm: Number(env.EXPRESS_UNPINNED_MAX_KM || 17),
     roadFactor: Number(env.ROAD_FACTOR || 1.6), // only when neither a measurement nor the router is available
     cutoffHour: Number(env.CUTOFF_HOUR_GST || 17),
     openHour: Number(env.OPEN_HOUR_GST || 9),
@@ -290,7 +308,8 @@ export async function locate({ area, lat, lng, address } = {}, s = expressSettin
     const hit = matchArea(address, s);
     if (hit) return hit;
     const pin = await geo.geocode(address);
-    if (pin) return locatePin(pin, s, geo);
+    // A point looked up from text is only roughly where the door is: not an exact pin.
+    if (pin) return { ...(await locatePin(pin, s, geo)), measured: false, fromText: true };
     // Somewhere in Dubai, but not where: 4-hour covers all of Dubai; without it, ask for a pin.
     if (s.fourHour && norm(address).includes(' dubai ')) return { id: 'dubai', name: 'Dubai', tier: '4hr', km: null };
   }
@@ -430,15 +449,17 @@ export async function checkoutPlace(dest, address, items, s = expressSettings(),
   }
   const raw = items.map((i) => i?.properties?._plx_pin).find((v) => typeof v === 'string' && /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(v));
   const typed = await locate({ address }, s, geo);
-  if (!raw || String(dest.province || '').toUpperCase() !== 'DU') return typed;
+  // Typed text alone: Express only where the whole area is safely inside the limit (see unpinnedOk).
+  const textOnly = (p) => (p && p.tier === 'express' && !unpinnedOk(p, s) ? { ...p, tier: 'standard', needsPin: true } : p);
+  if (!raw || String(dest.province || '').toUpperCase() !== 'DU') return textOnly(typed);
   const [lat, lng] = raw.split(',').map(Number);
   const pin = { lat, lng };
   const near = !typed || typed.tier === undefined || (typed.lat != null ? straightKm(typed, pin) <= PIN_MATCH_KM : (() => {
     const a = areaList(s).find((x) => x.id === typed.id);
     return !a || a.lat == null || straightKm(a, pin) <= PIN_MATCH_KM;
   })());
-  if (!near) return typed;
-  return locatePin(pin, s, geo);
+  if (!near) return textOnly(typed);
+  return { ...(await locatePin(pin, s, geo)), pinned: true };
 }
 
 // Shopify carrier-calculated shipping: the Express and 4-hour rates for one checkout (`rate` is
