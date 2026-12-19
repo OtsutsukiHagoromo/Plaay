@@ -49,7 +49,7 @@ const AD_CHANNEL = /google|youtube|facebook|instagram|meta/i;
 
 export async function byobChannels(shopify) {
   const r = await shopify.graphql(`query($h: String!) { productByIdentifier(identifier: { handle: $h }) { id title
-    resourcePublicationsV2(first: 30) { nodes { isPublished publication { id name } } } } }`, { h: BYOB_HANDLE });
+    resourcePublicationsV2(first: 30, onlyPublished: false) { nodes { isPublished publication { id name } } } } }`, { h: BYOB_HANDLE });
   const p = r.productByIdentifier;
   if (!p) return null;
   return { id: p.id, title: p.title, channels: p.resourcePublicationsV2.nodes.map((n) => ({ id: n.publication.id, name: n.publication.name, published: n.isPublished })) };
