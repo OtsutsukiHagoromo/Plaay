@@ -30,3 +30,17 @@ test('creates /plaaynow once and never changes an existing one', async () => {
   assert.equal(again.created, false);
   assert.equal(s.calls.filter((q) => q.includes('urlRedirectCreate')).length, 1);
 });
+
+test('takes Build Your Own Mix off Google and Meta only', async () => {
+  const { unpublishByobFromAds } = await import('../lib/ops.js');
+  let pubs = [['g', 'Google & YouTube', true], ['f', 'Facebook & Instagram', true], ['o', 'Online Store', true], ['s', 'Shop', true]];
+  const unpub = [];
+  const shopify = { async graphql(q, v) {
+    if (q.includes('productByIdentifier')) return { productByIdentifier: { id: 'P', title: 'Build Your Own Mix', resourcePublicationsV2: { nodes: pubs.map(([id, name, on]) => ({ isPublished: on, publication: { id, name } })) } } };
+    if (q.includes('publishableUnpublish')) { unpub.push(...v.in.map((x) => x.publicationId)); pubs = pubs.map(([id, n, on]) => [id, n, on && !unpub.includes(id)]); return { publishableUnpublish: { userErrors: [] } }; }
+    throw new Error(q);
+  } };
+  const r = await unpublishByobFromAds(shopify);
+  assert.deepEqual(r.changed, ['Google & YouTube', 'Facebook & Instagram']);
+  assert.deepEqual(r.after.channels.filter((c) => c.published).map((c) => c.name), ['Online Store', 'Shop']);
+});

@@ -42,7 +42,31 @@ export async function readCodeDiscounts(shopify) {
   return r.codeDiscountNodes.nodes.map((n) => ({ id: n.id, ...n.codeDiscount }));
 }
 
-// GET /api/ops?key=...&op=status|create-plaaynow-redirect
+// Build Your Own Mix is sold only as a box made in the theme's builder. Google and Meta catalog
+// checkouts would add a single loose piece, so the product is kept off those channels.
+const BYOB_HANDLE = 'build-your-own-mix';
+const AD_CHANNEL = /google|youtube|facebook|instagram|meta/i;
+
+export async function byobChannels(shopify) {
+  const r = await shopify.graphql(`query($h: String!) { productByIdentifier(identifier: { handle: $h }) { id title
+    resourcePublicationsV2(first: 30) { nodes { isPublished publication { id name } } } } }`, { h: BYOB_HANDLE });
+  const p = r.productByIdentifier;
+  if (!p) return null;
+  return { id: p.id, title: p.title, channels: p.resourcePublicationsV2.nodes.map((n) => ({ id: n.publication.id, name: n.publication.name, published: n.isPublished })) };
+}
+
+export async function unpublishByobFromAds(shopify) {
+  const before = await byobChannels(shopify);
+  if (!before) return { error: 'product not found' };
+  const off = before.channels.filter((c) => c.published && AD_CHANNEL.test(c.name));
+  if (!off.length) return { changed: [], note: 'not on any Google or Meta channel', after: before };
+  const r = await shopify.graphql('mutation($id: ID!, $in: [PublicationInput!]!) { publishableUnpublish(id: $id, input: $in) { userErrors { field message } } }',
+    { id: before.id, in: off.map((c) => ({ publicationId: c.id })) });
+  const errors = r.publishableUnpublish.userErrors;
+  return { changed: off.map((c) => c.name), errors, after: await byobChannels(shopify) };
+}
+
+// GET /api/ops?key=...&op=status|create-plaaynow-redirect|byob-channels|byob-off-ads
 export async function handleOps(request, d, env = process.env) {
   const url = new URL(request.url);
   if (!env.OPS_KEY || !same(url.searchParams.get('key') || '', env.OPS_KEY)) return new Response('Not found', { status: 404 });
@@ -53,6 +77,8 @@ export async function handleOps(request, d, env = process.env) {
       return Response.json({ redirects, automaticDiscounts: automatic, codeDiscounts: codes });
     }
     if (op === 'create-plaaynow-redirect') return Response.json(await createPlaaynowRedirect(d.shopify));
+    if (op === 'byob-channels') return Response.json(await byobChannels(d.shopify));
+    if (op === 'byob-off-ads') return Response.json(await unpublishByobFromAds(d.shopify));
     return Response.json({ error: 'unknown op' }, { status: 400 });
   } catch (e) {
     return Response.json({ error: String(e.message || e) }, { status: 500 });
