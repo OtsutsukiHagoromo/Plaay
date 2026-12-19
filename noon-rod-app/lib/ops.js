@@ -48,11 +48,13 @@ const BYOB_HANDLE = 'build-your-own-mix';
 const AD_CHANNEL = /google|youtube|facebook|instagram|meta/i;
 
 export async function byobChannels(shopify) {
-  const r = await shopify.graphql(`query($h: String!) { productByIdentifier(identifier: { handle: $h }) { id title
-    resourcePublicationsV2(first: 30, onlyPublished: false) { nodes { isPublished publication { id name } } } } }`, { h: BYOB_HANDLE });
+  // Every sales channel on the store, then whether the product is on each one.
+  const pubs = (await shopify.graphql('{ publications(first: 30) { nodes { id name } } }')).publications.nodes;
+  const fields = pubs.map((p, i) => `c${i}: publishedOnPublication(publicationId: "${p.id}")`).join(' ');
+  const r = await shopify.graphql(`query($h: String!) { productByIdentifier(identifier: { handle: $h }) { id title ${fields} } }`, { h: BYOB_HANDLE });
   const p = r.productByIdentifier;
   if (!p) return null;
-  return { id: p.id, title: p.title, channels: p.resourcePublicationsV2.nodes.map((n) => ({ id: n.publication.id, name: n.publication.name, published: n.isPublished })) };
+  return { id: p.id, title: p.title, channels: pubs.map((c, i) => ({ id: c.id, name: c.name, published: !!p[`c${i}`] })) };
 }
 
 export async function unpublishByobFromAds(shopify) {
