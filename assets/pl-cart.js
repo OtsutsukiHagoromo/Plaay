@@ -312,6 +312,22 @@
     fetch(CART_URL.replace(/\/$/, '') + '.js', { headers: { 'Accept': 'application/json' } })
       .then(function (r) { return r.json(); })
       .then(function (cart) {
+        /* A Build Your Own Mix piece is only sold inside a box made in the builder (6+ pieces, its
+           lines sharing one _box id and a Flavours list). A piece that reached the bag any other
+           way (an old quick-add tile, Reorder, a shared link) has no flavours to pack: take it out
+           and point the shopper to the builder. */
+        var loose = (cart.items || []).filter(function (it) {
+          return it.handle === 'build-your-own-mix' && !(it.properties && it.properties._box);
+        });
+        if (loose.length) {
+          return loose.reduce(function (chain, it) {
+            return chain.then(function () { return post('/cart/change.js', { id: it.key, quantity: 0 }); });
+          }, Promise.resolve()).then(function () {
+            toast('Build Your Own Mix comes as a box of 6+ pieces. Build yours from the Build Your Own Mix page.');
+            noteAgain = true;
+            return refreshAll();
+          });
+        }
         var note = cart.note || '';
         var other = stripMix(note);
         var block = mixBlock(cart.items || []);
@@ -326,6 +342,9 @@
       });
   }
   document.addEventListener('plaay:cart:updated', syncMixNote);
+  /* Also once per page, so a bag filled elsewhere (another tab, an old session) is checked too. */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncMixNote);
+  else syncMixNote();
 
   /* ---------- drawer shell ----------
      The bag drawer is opened and closed here only (the old webpack drawer modules are gone):

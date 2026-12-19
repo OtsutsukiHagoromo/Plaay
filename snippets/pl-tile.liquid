@@ -84,14 +84,20 @@
         <span class="pl-tile__sub">{%- render 'plaay-aed', fils: sub_price -%} subscribed</span>
       {%- endif -%}
     </div>
-    {%- unless hide_add or v.available == false -%}
+    {%- if product.handle == 'build-your-own-mix' or product.template_suffix contains 'byob' -%}
+      {%- comment -%} A box is built (6+ pieces with flavours); a one-tap add would drop in a single loose piece. {%- endcomment -%}
+      <a class="pl-plus" href="{{ product.url }}" aria-label="Build your {{ product.title | escape }}">
+        {%- render 'pl-icon', name: 'plus', size: 18, stroke: 2.4 -%}
+      </a>
+    {%- elsif hide_add or v.available == false -%}
+    {%- else -%}
       <quick-add class="pl-tile__add" data-id="{{ v.id }}">
         <input type="hidden" name="quantity" value="1">
         <button type="button" class="pl-plus" data-add aria-label="Add {{ product.title | escape }} to bag">
           {%- render 'pl-icon', name: 'plus', size: 18, stroke: 2.4 -%}
         </button>
       </quick-add>
-    {%- endunless -%}
+    {%- endif -%}
     {%- if v.available == false -%}
       <span class="pl-tiny pl-mute pl-b">Sold out</span>
     {%- endif -%}

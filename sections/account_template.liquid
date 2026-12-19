@@ -109,7 +109,7 @@
               endif
               assign reorder_items = ''
               for item in lo.line_items
-                if item.variant_id != blank and item.quantity > 0
+                if item.variant_id != blank and item.quantity > 0 and item.product.handle != 'build-your-own-mix'
                   if reorder_items != ''
                     assign reorder_items = reorder_items | append: ','
                   endif
