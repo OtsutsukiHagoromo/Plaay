@@ -889,7 +889,7 @@
     };
     var card = function (p) {
       var v = null;
-      p.variants.forEach(function (x) { if (!v && x.available && x.title.replace(/\s/g, '').toLowerCase() === '10x60g') v = x; });
+      p.variants.forEach(function (x) { if (!v && x.available && x.title.replace(/\s/g, '').toLowerCase() === '10x30g') v = x; });
       p.variants.forEach(function (x) { if (!v && x.available) v = x; });
       v = v || p.variants[0];
       var ns = split(p.title);
@@ -912,8 +912,8 @@
             '<div class="plo-card__prices"><span class="plo-card__price"><span>' + aed(v.price) + '</span></span>' +
               (v.compare_at_price > v.price ? '<s class="plo-card__was">' + aed(v.compare_at_price) + '</s>' : '') + '</div>' +
             (v.available
-              ? '<button type="button" class="plo-add plo-c3__add" data-plo-quick="' + v.id + '" aria-label="Add ' + esc(p.title) + ' to bag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>'
-              : '<span class="plo-card__soldout">Sold out</span>') +
+              ? '<button type="button" class="plo-add plo-c3__add plo-c3__cta" data-plo-quick="' + v.id + '" aria-label="Add ' + esc(p.title) + ' to bag"><span class="plo-c3__cta-t">Add to bag</span></button>'
+              : '<span class="plo-card__soldout plo-c3__cta is-out">Sold out</span>') +
           '</div>' +
         '</div>' +
       '</article>';

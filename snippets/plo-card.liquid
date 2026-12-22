@@ -3,7 +3,7 @@
   Usage: {% render 'plo-card', product: product, eager: false, view: template.suffix, reason: '' %}
   reason: optional small line above the name (why the card is suggested).
   variant: optional variant to show/add instead of the default one (multi-size products open on
-    10 x 60g).
+    10 x 30g).
   sub_mode: subscription listing (Subscribe & Save) - the subscribe price leads, one-time struck
     through, and "+" adds on the 4-week plan (data-plo-plan).
   range: collection handle the card belongs to, for the in-page range tabs (data-range).
@@ -13,7 +13,7 @@
 {%- liquid
   assign v = variant | default: product.selected_or_first_available_variant
   comment
-    Multi-size products (truffles) open on the 10 x 60g pack unless a variant was passed, and
+    Multi-size products (truffles) open on the 10 x 30g pack (AED 128; Dec 2026, was 10 x 60g) unless a variant was passed, and
     show size swatches that switch the price and what "+" adds.
   endcomment
   assign has_sizes = false
@@ -22,7 +22,7 @@
     if variant == blank
       for x in product.variants
         assign xt = x.title | downcase | remove: ' '
-        if xt == '10x60g' and x.available
+        if xt == '10x30g' and x.available
           assign v = x
         endif
       endfor
@@ -264,9 +264,9 @@
         {%- endif -%}
       </div>
       {%- if v.available -%}
-        <button type="button" class="plo-add plo-c3__add" data-plo-quick="{{ v.id }}"{% if sub_mode and plan4 != '' %} data-plo-plan="{{ plan4 }}"{% endif %} aria-label="{% if sub_mode %}Subscribe to{% else %}Add{% endif %} {{ product.title | escape }}{% unless sub_mode %} to bag{% endunless %}">{%- render 'pl-icon', name: 'plus', size: 16, stroke: 2.6 -%}</button>
+        <button type="button" class="plo-add plo-c3__add plo-c3__cta" data-plo-quick="{{ v.id }}"{% if sub_mode and plan4 != '' %} data-plo-plan="{{ plan4 }}"{% endif %} aria-label="{% if sub_mode %}Subscribe to{% else %}Add{% endif %} {{ product.title | escape }}{% unless sub_mode %} to bag{% endunless %}"><span class="plo-c3__cta-t">{% if sub_mode %}Subscribe{% else %}Add to bag{% endif %}</span></button>
       {%- else -%}
-        <span class="plo-card__soldout">Sold out</span>
+        <span class="plo-card__soldout plo-c3__cta is-out">Sold out</span>
       {%- endif -%}
     </div>
   </div>

@@ -1405,3 +1405,16 @@ body.pl-skin-b.template-index #main > .shopify-section:nth-child(n+5) { contain-
 /* Dec 2026: Shop by Category on white. Tiles keep their layout; white surface, thin Plaay navy outline. */
 .pl-skin-b .plo-cats--line .plo-cat { box-sizing: border-box; background: #fff; border: 1.5px solid var(--pl-navy, #081D48); }
 .pl-skin-b .plo-cats--line .plo-cat--photo .plo-cat__photo { border-radius: inherit; }
+
+/* Dec 2026: full-width "Add to bag" on every product card (the old theme's yellow button; the small
+   "+" circle halved add-to-cart from ad traffic). Price on its own row, button underneath. */
+.pl-skin-b .plo-c3 .plo-card__foot { flex-direction: column; align-items: stretch; gap: 8px; }
+.pl-skin-b .plo-c3 .plo-c3__cta { display: flex; align-items: center; justify-content: center; width: 100%; height: 42px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--pl-yellow, #FFB600); color: var(--pl-navy); font-family: var(--pl-font); font-size: 13px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+.pl-skin-b .plo-c3 .plo-c3__cta svg { display: none; }
+@media (hover: hover) { .pl-skin-b .plo-c3 .plo-c3__cta:hover { background: var(--pl-yellow-hover, #F2A900); } }
+.pl-skin-b .plo-c3 .plo-c3__cta:active { transform: scale(.97); }
+.pl-skin-b .plo-c3 .plo-c3__cta.is-busy { opacity: .6; }
+.pl-skin-b .plo-c3 .plo-c3__cta.is-added .plo-c3__cta-t { font-size: 0; }
+.pl-skin-b .plo-c3 .plo-c3__cta.is-added .plo-c3__cta-t::after { content: "Added \2713"; font-size: 13px; }
+.pl-skin-b .plo-c3 .plo-c3__cta.is-out { background: #ECEEF2; color: var(--pl-mute); cursor: default; }
+@media (min-width: 1024px) { .pl-skin-b .plo-c3 .plo-c3__cta { height: 46px; font-size: 14px; } .pl-skin-b .plo-c3 .plo-c3__cta.is-added .plo-c3__cta-t::after { font-size: 14px; } }
