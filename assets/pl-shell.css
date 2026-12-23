@@ -636,31 +636,27 @@ body.pl-inv-open { overflow: hidden; }
 .pl-inv__card, .pl-inv__scrim { transition: none; }
 }
 
-/* Sale offer card (snippets/sale-note.liquid): collection pages, bag drawer + page, product page,
-   mix builder. Global because the drawer opens on every page. Plaay navy / pink / white. */
-.plo-deal { flex: none; margin: 12px 0 0; border: 1.5px solid #081D48; border-radius: 14px; background: #fff; color: #081D48; overflow: hidden; }
-.plo-deal__hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: #081D48; color: #fff; }
-.plo-deal__tag { display: inline-block; padding: 4px 9px; border-radius: 999px; background: #E8178A; color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; line-height: 1.1; white-space: nowrap; }
-.plo-deal__cd { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; opacity: .95; }
+/* Sale offer bar (snippets/sale-note.liquid): collection pages, bag drawer + page, product page,
+   mix builder. One slim line on desktop; on phones the offers drop under the tag + timer.
+   Global because the drawer opens on every page. Plaay navy / pink. */
+.plo-deal { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0 0; padding: 7px 10px; border: 1.5px solid #081D48; border-radius: 12px; background: #fff; color: #081D48; font-size: 13px; line-height: 1.25; }
+.plo-deal__tag { flex: none; padding: 3px 8px; border-radius: 999px; background: #E8178A; color: #fff; font-size: 10.5px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+.plo-deal__txt { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; color: rgba(8,29,72,.7); font-weight: 600; }
+.plo-deal__txt b { color: #081D48; font-weight: 900; }
+.plo-deal__txt i { font-style: normal; color: #E8178A; font-weight: 900; }
+.plo-deal__txt .is-done { display: inline-flex; align-items: center; gap: 4px; }
+.plo-deal__txt .is-done, .plo-deal__txt .is-done b { color: #0E8A43; }
+.plo-deal__cd { order: 3; margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; white-space: nowrap; color: #081D48; }
 .plo-deal__cd[hidden] { display: none; }
-.plo-deal__cd b { font-weight: 900; font-variant-numeric: tabular-nums; color: #FFC400; }
-.plo-deal__rows { list-style: none; margin: 0; padding: 4px 12px; }
-.plo-deal__row { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 13px; line-height: 1.25; }
-.plo-deal__row + .plo-deal__row { border-top: 1px dashed rgba(8,29,72,.18); }
-.plo-deal__row b { font-size: 15px; font-weight: 900; white-space: nowrap; }
-.plo-deal__row > span:last-child:not(.plo-deal__ic) { color: rgba(8,29,72,.62); font-weight: 600; }
-.plo-deal__ic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #FFE3F1; color: #E8178A; font-size: 13px; font-weight: 900; }
-.plo-deal__row.is-done .plo-deal__ic { background: #E3F6EA; color: #0E8A43; }
-.plo-deal__row.is-done b { color: #0E8A43; }
-.plo-deal--coll { margin: 10px 0 0; max-width: 560px; }
-.plo-deal--cart { margin: 0 0 12px; }
-/* Bag: compact, the offers side by side as two short lines. */
-.plo-deal--cart .plo-deal__hd { padding: 7px 12px; }
-.plo-deal--cart .plo-deal__rows { display: flex; flex-wrap: wrap; gap: 0 14px; padding: 2px 12px; }
-.plo-deal--cart .plo-deal__row { flex: 1 1 auto; padding: 7px 0; gap: 8px; }
-.plo-deal--cart .plo-deal__row + .plo-deal__row { border-top: 0; }
-.plo-deal--cart .plo-deal__row b { font-size: 14px; }
-.plo-deal--cart .plo-deal__ic { width: 22px; height: 22px; font-size: 11px; }
+.plo-deal__cd b { font-variant-numeric: tabular-nums; font-weight: 900; }
+.plo-deal__txt { order: 2; }
+.plo-deal--coll { max-width: 720px; }
+.plo-deal--cart { margin: 0 0 10px; }
+/* Phones: tag + timer on one row, the offers on the next (two short lines, ~56px). */
+@media (max-width: 749px) {
+  .plo-deal__cd { order: 2; }
+  .plo-deal__txt { order: 3; flex-basis: 100%; }
+}
 /* Legacy class kept for anything still printing it. */
 .plo-sale { margin: 10px 0 0; padding: 9px 12px; border-radius: 12px; background: #FFF0F7; border: 2px solid #E8178A; color: #081D48; font-size: 13px; line-height: 1.35; }
 .plo-sale b { font-weight: 800; color: #E8178A; }
