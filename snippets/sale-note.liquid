@@ -8,19 +8,44 @@
 {%- endcomment -%}
 {%- liquid
   assign min = settings.sale_min_spend | default: 0 | plus: 0
-  assign nm = settings.sale_name | default: 'Sale'
-  # Buy 1 Get 1 product (theme setting bogo_handles): its own line, no sale %.
+  assign nm = settings.sale_badge | default: settings.sale_name | default: 'Sale'
+  assign bogo_lbl = settings.bogo_label | default: 'selected packs'
+  # Is a Buy 1 Get 1 offer running (theme setting bogo_handles)? Is this product one of them?
+  assign bogo_live = false
   assign bogo = false
-  if product
-    capture is_bogo
-      render 'sale-bogo', handle: product.handle
+  if settings.bogo_handles != blank
+    capture on
+      render 'sale-active'
     endcapture
-    if is_bogo contains '1'
-      assign bogo = true
+    if on contains '1'
+      assign bogo_live = true
+    endif
+    if product
+      capture is_bogo
+        render 'sale-bogo', handle: product.handle
+      endcapture
+      if is_bogo contains '1'
+        assign bogo = true
+      endif
     endif
   endif
+  # Bag: is a BOGO product already in it (its free pack goes in automatically, assets/pl-cart.js)?
+  assign bogo_in = false
+  if bogo_live and product == blank
+    assign bl = settings.bogo_handles | remove: ' ' | split: ','
+    for it in cart.items
+      if bl contains it.product.handle
+        assign bogo_in = true
+        break
+      endif
+    endfor
+  endif
+  # The % row: threshold sale = sale % + minimum; product sale = this product's own %.
+  assign pct = ''
+  assign cond = ''
   if min > 0
-    assign pct = settings.sale_default_pct | default: 25
+    assign pct = settings.sale_default_pct | default: 25 | append: ''
+    assign cond = 'orders AED ' | append: min | append: '+'
   elsif product
     capture pct
       render 'sale-pct', product: product
@@ -28,36 +53,56 @@
     capture pct_min
       render 'sale-pct', product: product, mode: 'min'
     endcapture
+    assign pct = pct | strip
     assign pct_min = pct_min | strip
-    # Packs on different % (e.g. 30g truffles 15%, 60g 20%): "up to" the biggest.
     if pct_min != pct
-      assign upto = true
+      assign cond = 'on selected packs'
     endif
-  else
-    assign pct = ''
   endif
   assign pct = pct | strip
   if pct == '0'
     assign pct = ''
   endif
-  # No single % to quote (the bag, or a product outside a partial sale): the sale's own line,
-  # e.g. "up to 30% off selected packs".
   assign gen = ''
   if min == 0 and pct == ''
     assign gen = settings.sale_note_text
   endif
+  # Which rows: a BOGO product shows only its BOGO; other products only the % (no offer for a
+  # different product); collections / mix builder / bag show everything running.
+  assign show_pct = true
+  assign show_bogo = bogo_live
+  if product
+    if bogo
+      assign show_pct = false
+    else
+      assign show_bogo = false
+    endif
+  endif
 -%}
-<p class="plo-sale plo-sale--note{% if mod %} plo-sale--{{ mod }}{% endif %}">
-  <b>{{ nm }}:</b>
-  {%- if bogo %} Buy 1 Get 1 free. Add one and the free pack goes in your bag automatically
-  {%- elsif min > 0 %} {{ pct }}% off orders over AED {{ min }}{% if settings.sale_note_text != blank and product == blank %} + {{ settings.sale_note_text | downcase }}{% endif %}.
-  {%- elsif pct != '' %} {% if upto %}up to {% endif %}{{ pct }}% off.
-  {%- elsif gen != blank %} {{ gen }}.
-  {%- endif %}{% unless bogo %} Applied at checkout{% endunless %}{% if settings.sale_ends_label != blank %}, ends {{ settings.sale_ends_label }}{% endif %}.
-  {%- if countdown and settings.sale_ends != blank %}
-    <span class="plo-sale__cd" data-sale-cd="{{ settings.sale_ends | date: '%s' }}" hidden>Ends in <b data-sale-cd-t>--</b></span>
-  {%- endif -%}
-</p>
+<div class="plo-offer{% if mod %} plo-offer--{{ mod }}{% endif %}">
+  <div class="plo-offer__hd">
+    <span class="plo-offer__tag">{{ nm }}</span>
+    {%- if countdown and settings.sale_ends != blank -%}
+      <span class="plo-offer__cd" data-sale-cd="{{ settings.sale_ends | date: '%s' }}" hidden>{%- render 'pl-icon', name: 'clock', size: 14, stroke: 2.2 -%}<span>Ends in <b data-sale-cd-t>--</b></span></span>
+    {%- elsif settings.sale_ends_label != blank -%}
+      <span class="plo-offer__cd">Ends {{ settings.sale_ends_label }}</span>
+    {%- endif -%}
+  </div>
+  <ul class="plo-offer__rows">
+    {%- if show_pct and pct != '' -%}
+      <li class="plo-offer__row"><span class="plo-offer__ic" aria-hidden="true">%</span><b>{{ pct }}% off</b><span>{% if cond != '' %}{{ cond }}{% else %}applied at checkout{% endif %}</span></li>
+    {%- elsif show_pct and gen != blank -%}
+      <li class="plo-offer__row"><span class="plo-offer__ic" aria-hidden="true">%</span><b>{{ gen }}</b></li>
+    {%- endif -%}
+    {%- if show_bogo -%}
+      <li class="plo-offer__row{% if bogo_in %} is-done{% endif %}"><span class="plo-offer__ic" aria-hidden="true">{%- if bogo_in -%}{%- render 'pl-icon', name: 'check', size: 14, stroke: 3 -%}{%- else -%}{%- render 'pl-icon', name: 'gift', size: 15, stroke: 2.2 -%}{%- endif -%}</span>
+        {%- if bogo_in -%}<b>Free pack added</b><span>Buy 1 Get 1 · {{ bogo_lbl }}</span>
+        {%- elsif bogo -%}<b>Buy 1 Get 1 Free</b><span>free pack added to your bag</span>
+        {%- else -%}<b>Buy 1 Get 1</b><span>{{ bogo_lbl }}</span>{%- endif -%}
+      </li>
+    {%- endif -%}
+  </ul>
+</div>
 {%- if countdown -%}
 <script>
   (function () {
@@ -71,7 +116,7 @@
         var s = Math.floor(left / 1000), d = Math.floor(s / 86400); s -= d * 86400;
         var h = Math.floor(s / 3600); s -= h * 3600; var m = Math.floor(s / 60); s -= m * 60;
         var t = els[i].querySelector('[data-sale-cd-t]');
-        if (t) t.textContent = (d > 0 ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s);
+        if (t) t.textContent = d > 0 ? d + 'd ' + pad(h) + 'h ' + pad(m) + 'm' : pad(h) + ':' + pad(m) + ':' + pad(s);
         els[i].hidden = false;
       }
     }

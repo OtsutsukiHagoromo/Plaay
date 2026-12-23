@@ -334,7 +334,7 @@
       -%}
       {%- capture is_bogo -%}{%- render 'sale-bogo', handle: product.handle -%}{%- endcapture -%}
       {%- if is_bogo contains '1' -%}
-        <p class="plo-salebadge"><span>{{ settings.sale_badge | default: settings.sale_name }}</span><b>Buy 1 Get 1 Free</b></p>
+        <p class="plo-salebadge plo-salebadge--bogo"><span>{{ settings.sale_badge | default: settings.sale_name }}</span><b>Buy 1 Get 1 Free</b></p>
       {%- elsif sale_pct > 0 -%}
         <p class="plo-salebadge"><span>{{ settings.sale_badge | default: settings.sale_name }}</span><b><em data-plo-sale-b>{{ sale_pct }}</em>% off</b></p>
       {%- endif -%}

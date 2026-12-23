@@ -531,7 +531,8 @@
     "sale_default_pct": 25,
     "sale_min_spend": 199,
     "sale_badge": "Christmas Sale",
-    "sale_note_text": "Buy 1 Get 1 free on Cheesecake slabs",
+    "sale_note_text": "",
+    "bogo_label": "Cheesecake slabs",
     "bogo_handles": "plaay-milk-chocolate-cheesecake-bar-6-x-80g"
   },
   "platform_customizations": {

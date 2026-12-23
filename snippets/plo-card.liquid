@@ -143,7 +143,8 @@
       assign badge_text = 'Buy 1 Get 1 Free'
       assign badge_mod = 'sale'
     elsif settings.sale_min_spend > 0
-      assign badge_text = settings.sale_badge | default: settings.sale_name
+      # Threshold sale: the card says the % ("25% off"), the minimum is in the offer card above.
+      assign badge_text = settings.sale_default_pct | default: 25 | append: '% off'
       assign badge_mod = 'sale'
     elsif sale_max != '0' and sale_max != ''
       assign badge_text = sale_max | append: '% Off'

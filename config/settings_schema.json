@@ -326,6 +326,12 @@
         "info": "While the sale is on: these show a Buy 1 Get 1 Free badge instead of the sale, are left out of the sale minimum, and the free pack is added to the bag automatically. The Shopify BOGO discount must exist too."
       },
       {
+        "type": "text",
+        "id": "bogo_label",
+        "label": "Buy 1 Get 1 short name",
+        "info": "Shown in the sale card, e.g. Cheesecake slabs"
+      },
+      {
         "type": "number",
         "id": "sale_min_spend",
         "label": "Minimum spend for the sale (AED, 0 = none)",
