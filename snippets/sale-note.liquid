@@ -79,23 +79,23 @@
     endif
   endif
 -%}
-<div class="plo-offer{% if mod %} plo-offer--{{ mod }}{% endif %}">
-  <div class="plo-offer__hd">
-    <span class="plo-offer__tag">{{ nm }}</span>
+<div class="plo-deal{% if mod %} plo-deal--{{ mod }}{% endif %}">
+  <div class="plo-deal__hd">
+    <span class="plo-deal__tag">{{ nm }}</span>
     {%- if countdown and settings.sale_ends != blank -%}
-      <span class="plo-offer__cd" data-sale-cd="{{ settings.sale_ends | date: '%s' }}" hidden>{%- render 'pl-icon', name: 'clock', size: 14, stroke: 2.2 -%}<span>Ends in <b data-sale-cd-t>--</b></span></span>
+      <span class="plo-deal__cd" data-sale-cd="{{ settings.sale_ends | date: '%s' }}" hidden>{%- render 'pl-icon', name: 'clock', size: 14, stroke: 2.2 -%}<span>Ends in <b data-sale-cd-t>--</b></span></span>
     {%- elsif settings.sale_ends_label != blank -%}
-      <span class="plo-offer__cd">Ends {{ settings.sale_ends_label }}</span>
+      <span class="plo-deal__cd">Ends {{ settings.sale_ends_label }}</span>
     {%- endif -%}
   </div>
-  <ul class="plo-offer__rows">
+  <ul class="plo-deal__rows">
     {%- if show_pct and pct != '' -%}
-      <li class="plo-offer__row"><span class="plo-offer__ic" aria-hidden="true">%</span><b>{{ pct }}% off</b><span>{% if cond != '' %}{{ cond }}{% else %}applied at checkout{% endif %}</span></li>
+      <li class="plo-deal__row"><span class="plo-deal__ic" aria-hidden="true">%</span><b>{{ pct }}% off</b><span>{% if cond != '' %}{{ cond }}{% else %}applied at checkout{% endif %}</span></li>
     {%- elsif show_pct and gen != blank -%}
-      <li class="plo-offer__row"><span class="plo-offer__ic" aria-hidden="true">%</span><b>{{ gen }}</b></li>
+      <li class="plo-deal__row"><span class="plo-deal__ic" aria-hidden="true">%</span><b>{{ gen }}</b></li>
     {%- endif -%}
     {%- if show_bogo -%}
-      <li class="plo-offer__row{% if bogo_in %} is-done{% endif %}"><span class="plo-offer__ic" aria-hidden="true">{%- if bogo_in -%}{%- render 'pl-icon', name: 'check', size: 14, stroke: 3 -%}{%- else -%}{%- render 'pl-icon', name: 'gift', size: 15, stroke: 2.2 -%}{%- endif -%}</span>
+      <li class="plo-deal__row{% if bogo_in %} is-done{% endif %}"><span class="plo-deal__ic" aria-hidden="true">{%- if bogo_in -%}{%- render 'pl-icon', name: 'check', size: 14, stroke: 3 -%}{%- else -%}{%- render 'pl-icon', name: 'gift', size: 15, stroke: 2.2 -%}{%- endif -%}</span>
         {%- if bogo_in -%}<b>Free pack added</b><span>Buy 1 Get 1 · {{ bogo_lbl }}</span>
         {%- elsif bogo -%}<b>Buy 1 Get 1 Free</b><span>free pack added to your bag</span>
         {%- else -%}<b>Buy 1 Get 1</b><span>{{ bogo_lbl }}</span>{%- endif -%}
