@@ -114,8 +114,13 @@
   # tier discounts skip subscribed items and their minimums count only the items they cover).
   assign all_total = cart.original_total_price
   assign elig = 0
+  assign bogo_l = settings.bogo_handles | remove: ' ' | split: ','
   for it in cart.items
     unless it.selling_plan_allocation
+      # Threshold sale: Buy 1 Get 1 products don't count toward the sale minimum (snippets/sale-bogo).
+      if sale_on contains '1' and sale_min > 0 and bogo_l contains it.product.handle
+        continue
+      endif
       assign elig = elig | plus: it.original_line_price
     endunless
   endfor

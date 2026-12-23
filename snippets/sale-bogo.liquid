@@ -1,0 +1,19 @@
+{%- comment -%}
+  Prints 1 when `handle` is a Buy 1 Get 1 product (theme setting bogo_handles) and the sale kit is
+  on (snippets/sale-active). Those products get the BOGO only, not the sale %, and are left out of
+  the sale's minimum spend (Shopify: the % discount is scoped to a collection without them).
+  Usage: {%- capture is_bogo -%}{%- render 'sale-bogo', handle: product.handle -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  if settings.bogo_handles != blank and handle != blank
+    assign bl = settings.bogo_handles | remove: ' ' | split: ','
+    if bl contains handle
+      capture on
+        render 'sale-active'
+      endcapture
+      if on contains '1'
+        echo '1'
+      endif
+    endif
+  endif
+-%}

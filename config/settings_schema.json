@@ -320,6 +320,12 @@
         "info": "e.g. Up to 30% off selected packs"
       },
       {
+        "type": "text",
+        "id": "bogo_handles",
+        "label": "Buy 1 Get 1 products (handles, comma-separated)",
+        "info": "While the sale is on: these show a Buy 1 Get 1 Free badge instead of the sale, are left out of the sale minimum, and the free pack is added to the bag automatically. The Shopify BOGO discount must exist too."
+      },
+      {
         "type": "number",
         "id": "sale_min_spend",
         "label": "Minimum spend for the sale (AED, 0 = none)",

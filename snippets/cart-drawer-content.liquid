@@ -52,9 +52,13 @@
   assign total = cart.original_total_price
   assign elig = 0
   assign has_sub = false
+  assign bogo_l = settings.bogo_handles | remove: ' ' | split: ','
   for it in cart.items
     if it.selling_plan_allocation
       assign has_sub = true
+    elsif threshold_sale and bogo_l contains it.product.handle
+      # Buy 1 Get 1 products don't count toward the sale minimum (snippets/sale-bogo).
+      continue
     else
       assign elig = elig | plus: it.original_line_price
     endif

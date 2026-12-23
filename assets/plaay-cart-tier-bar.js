@@ -146,7 +146,11 @@
     eligible: function(cart) {
       var n = 0;
       ((cart && cart.items) || []).forEach(function(it) {
-        if (!it.selling_plan_allocation) n += Number(it.original_line_price) || 0;
+        if (it.selling_plan_allocation) return;
+        /* Threshold sale: Buy 1 Get 1 products don't count toward the sale minimum (window.plBogo). */
+        var bg = window.plBogo;
+        if (bg && Date.now() < bg.end && bg.handles.indexOf(it.handle) > -1) return;
+        n += Number(it.original_line_price) || 0;
       });
       return n;
     },

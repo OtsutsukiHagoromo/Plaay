@@ -197,6 +197,11 @@
     </script>
   {% render 'delivery_coder' %} 
   {% render 'shogun-head' %}
+  {%- comment -%} Buy 1 Get 1 (theme setting bogo_handles, while the sale kit is on): read by assets/pl-cart.js (adds the free pack) and assets/plaay-cart-tier-bar.js (leaves it out of the sale minimum). {%- endcomment -%}
+  {%- capture plbogo_on -%}{%- render 'sale-active' -%}{%- endcapture -%}
+  {%- if plbogo_on contains '1' and settings.bogo_handles != blank -%}
+    <script>window.plBogo={handles:{{ settings.bogo_handles | remove: ' ' | split: ',' | json }},end:{{ settings.sale_ends | date: '%s' }}000};</script>
+  {%- endif %}
 </head>
 
     <body class="pl-body pl-has-tabbar template-{{ template | remove: '.' }}{% if plo_skin != blank %} template-{{ template.name }}{% endif %}{% if pl_is_legacy %} pl-legacy{% endif %}{% if plo_skin != blank %} pl-skin-{{ plo_skin }}{% endif %}">

@@ -516,8 +516,8 @@
     "sale_kit_enabled": true,
     "sale_name": "Christmas Sale",
     "sale_starts": "2026-12-15T20:00:00Z",
-    "sale_ends": "2026-12-24T00:00:00+04:00",
-    "sale_ends_label": "23 Dec",
+    "sale_ends": "2026-12-27T00:00:00+04:00",
+    "sale_ends_label": "26 Dec",
     "sale_tier_a_handles": "",
     "sale_tier_a_pct": 0,
     "sale_tier_b_handles": "",
@@ -529,9 +529,10 @@
     "sale_variant_pcts": "",
     "sale_row_tiers": "",
     "sale_default_pct": 25,
-    "sale_min_spend": 249,
+    "sale_min_spend": 199,
     "sale_badge": "Christmas Sale",
-    "sale_note_text": ""
+    "sale_note_text": "Buy 1 Get 1 free on Cheesecake slabs",
+    "bogo_handles": "plaay-milk-chocolate-cheesecake-bar-6-x-80g"
   },
   "platform_customizations": {
     "custom_css": [

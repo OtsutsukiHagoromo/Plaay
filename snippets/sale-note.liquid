@@ -9,6 +9,16 @@
 {%- liquid
   assign min = settings.sale_min_spend | default: 0 | plus: 0
   assign nm = settings.sale_name | default: 'Sale'
+  # Buy 1 Get 1 product (theme setting bogo_handles): its own line, no sale %.
+  assign bogo = false
+  if product
+    capture is_bogo
+      render 'sale-bogo', handle: product.handle
+    endcapture
+    if is_bogo contains '1'
+      assign bogo = true
+    endif
+  endif
   if min > 0
     assign pct = settings.sale_default_pct | default: 25
   elsif product
@@ -39,10 +49,11 @@
 -%}
 <p class="plo-sale plo-sale--note{% if mod %} plo-sale--{{ mod }}{% endif %}">
   <b>{{ nm }}:</b>
-  {%- if min > 0 %} {{ pct }}% off orders over AED {{ min }}.
+  {%- if bogo %} Buy 1 Get 1 free. Add one and the free pack goes in your bag automatically
+  {%- elsif min > 0 %} {{ pct }}% off orders over AED {{ min }}{% if settings.sale_note_text != blank and product == blank %} + {{ settings.sale_note_text | downcase }}{% endif %}.
   {%- elsif pct != '' %} {% if upto %}up to {% endif %}{{ pct }}% off.
   {%- elsif gen != blank %} {{ gen }}.
-  {%- endif %} Applied at checkout{% if settings.sale_ends_label != blank %}, ends {{ settings.sale_ends_label }}{% endif %}.
+  {%- endif %}{% unless bogo %} Applied at checkout{% endunless %}{% if settings.sale_ends_label != blank %}, ends {{ settings.sale_ends_label }}{% endif %}.
   {%- if countdown and settings.sale_ends != blank %}
     <span class="plo-sale__cd" data-sale-cd="{{ settings.sale_ends | date: '%s' }}" hidden>Ends in <b data-sale-cd-t>--</b></span>
   {%- endif -%}

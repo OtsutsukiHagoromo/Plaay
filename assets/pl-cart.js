@@ -342,6 +342,51 @@
       });
   }
   document.addEventListener('plaay:cart:updated', syncMixNote);
+
+  /* Buy 1 Get 1 (window.plBogo, set in layout/theme.liquid while the sale is on): when a BOGO
+     product's one-time quantity goes UP to an odd number, the free pack is added so the shopper
+     doesn't have to; Shopify's automatic BOGO discount makes it AED 0. Lowering the quantity is
+     respected (only increases trigger an add); the last seen quantity lives in sessionStorage. */
+  var bogoBusy = false;
+  function bogoLast(h, v) {
+    var k = 'plBogoQty:' + h;
+    try {
+      if (v === undefined) { var x = sessionStorage.getItem(k); return x === null ? -1 : Number(x); }
+      sessionStorage.setItem(k, String(v));
+    } catch (e) { return -1; }
+  }
+  function syncBogo() {
+    var bg = window.plBogo;
+    if (!bg || Date.now() >= bg.end || bogoBusy) return;
+    bogoBusy = true;
+    fetch(CART_URL.replace(/\/$/, '') + '.js', { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (cart) {
+        var todo = null;
+        bg.handles.forEach(function (h) {
+          var qty = 0, line = null;
+          (cart.items || []).forEach(function (it) {
+            if (it.handle !== h || it.selling_plan_allocation) return;
+            qty += it.quantity;
+            if (!line) line = it;
+          });
+          var last = bogoLast(h);
+          if (!todo && line && qty % 2 === 1 && qty > last) todo = { h: h, line: line, qty: qty + 1 };
+          else bogoLast(h, qty);
+        });
+        if (!todo) return;
+        return post('/cart/change.js', { id: todo.line.key, quantity: todo.line.quantity + 1 }).then(function (res) {
+          bogoLast(todo.h, res.ok ? todo.qty : todo.qty - 1);
+          if (!res.ok) return;
+          toast('🎁 Free pack added: Buy 1 Get 1 Free');
+          return refreshAll();
+        });
+      })
+      .catch(function () {})
+      .then(function () { bogoBusy = false; });
+  }
+  document.addEventListener('plaay:cart:updated', syncBogo);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncBogo); else syncBogo();
   /* Also once per page, so a bag filled elsewhere (another tab, an old session) is checked too. */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncMixNote);
   else syncMixNote();
