@@ -684,6 +684,7 @@ body.pl-inv-open { overflow: hidden; }
 .pl-instep__n { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; line-height: 1.1; }
 .pl-instep__n b { font-size: 16px; font-weight: 900; }
 .pl-instep__n small { margin-top: 2px; font-size: 12px; font-weight: 700; opacity: .8; }
+@media (min-width: 1024px) { .pl-instep--card { height: 46px; } .pl-instep--card .pl-instep__b { width: 46px; } }
 .pl-instep--pdp { flex: 1; height: 54px; padding: 0 6px; border: 2px solid var(--pl-navy, #081D48); box-shadow: 0 3px 0 var(--pl-navy, #081D48); }
 .pl-instep--pdp .pl-instep__b { width: 48px; font-size: 28px; }
 .pl-instep--pdp .pl-instep__n b { font-size: 18px; }
