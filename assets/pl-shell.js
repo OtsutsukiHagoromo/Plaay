@@ -34,6 +34,21 @@
   function sheet(name) { return q('[data-pl-sheet="' + name + '"]'); }
   function overlay() { return q('[data-pl-overlay]'); }
 
+  /* Photos inside the menu / search panels carry data-src until a panel opens (sections/pl-header),
+     so they never compete with the page's own images. All are filled on an idle moment after load
+     anyway, so panels open with their pictures ready. */
+  function fillImgs(root) {
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('img[data-src], img[data-srcset]'), function (img) {
+      if (img.hasAttribute('data-srcset')) { img.setAttribute('srcset', img.getAttribute('data-srcset')); img.removeAttribute('data-srcset'); }
+      if (img.hasAttribute('data-src')) { img.setAttribute('src', img.getAttribute('data-src')); img.removeAttribute('data-src'); }
+    });
+  }
+  window.addEventListener('load', function () {
+    var later = window.requestIdleCallback || function (f) { setTimeout(f, 1); };
+    setTimeout(function () { later(function () { fillImgs(document.querySelector('[id$="pl-header"], .pl-header') || document); }); }, 3000);
+  }, { once: true });
+
   function openSheet(name) {
     var el = sheet(name);
     if (!el) return false;
@@ -48,6 +63,7 @@
     if (ov) ov.classList.add('is-open');
     /* Added synchronously (the sheet is visibility-hidden, not display-none, so the
        transition still runs) so that a focus() call in the same user gesture works on iOS. */
+    fillImgs(el);
     el.setAttribute('aria-hidden', 'false');
     el.classList.add('is-open');
     qa('[data-pl-open-menu],[data-pl-tab="menu"]').forEach(function (b) {
@@ -136,7 +152,8 @@
     qa('[data-pl-mega-parent]').forEach(function (li) {
       var link = q('.pl-header__link', li);
       var timer;
-      function open() { clearTimeout(timer); li.classList.add('is-open'); if (link) link.setAttribute('aria-expanded', 'true'); }
+      li.addEventListener('pointerenter', function () { fillImgs(li); }, { once: true });
+      function open() { clearTimeout(timer); fillImgs(li); li.classList.add('is-open'); if (link) link.setAttribute('aria-expanded', 'true'); }
       function close() { li.classList.remove('is-open'); if (link) link.setAttribute('aria-expanded', 'false'); }
       li.addEventListener('mouseenter', function () { clearTimeout(timer); timer = setTimeout(open, 60); });
       li.addEventListener('mouseleave', function () { clearTimeout(timer); timer = setTimeout(close, 140); });
