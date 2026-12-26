@@ -93,6 +93,13 @@
       },
       {
         "type": "number",
+        "id": "cart_ship_fee",
+        "label": "Delivery fee below the threshold (AED)",
+        "info": "Match the UAE rate in Settings > Shipping. The bag shows it, and struck through once delivery is free.",
+        "default": 15
+      },
+      {
+        "type": "number",
         "id": "cart_tier_1_spend",
         "label": "Tier 1 spend threshold (AED)",
         "default": 299
@@ -126,8 +133,7 @@
       {
         "type": "text",
         "id": "cart_tier_3_label",
-        "label": "Tier 3 reward label",
-        "default": ""
+        "label": "Tier 3 reward label"
       },
       {
         "type": "header",
@@ -265,11 +271,77 @@
         "default": 25
       },
       {
+        "type": "text",
+        "id": "sale_tier_c_handles",
+        "label": "Tier C product handles (comma separated)"
+      },
+      {
+        "type": "number",
+        "id": "sale_tier_c_pct",
+        "label": "Tier C % off",
+        "default": 15
+      },
+      {
+        "type": "text",
+        "id": "sale_tier_d_handles",
+        "label": "Tier D product handles (comma separated)"
+      },
+      {
+        "type": "number",
+        "id": "sale_tier_d_pct",
+        "label": "Tier D % off",
+        "default": 20
+      },
+      {
+        "type": "textarea",
+        "id": "sale_variant_pcts",
+        "label": "Sale % by pack (variantId:pct, comma separated)",
+        "info": "Overrides the product's tier for single packs, e.g. 10 x 30g truffles at 15%."
+      },
+      {
+        "type": "text",
+        "id": "sale_row_tiers",
+        "label": "Collection sale row: tiers to show",
+        "default": "a,b,c,d",
+        "info": "e.g. a,b for just the biggest deals when everything is on sale."
+      },
+      {
         "type": "number",
         "id": "sale_default_pct",
         "label": "% off for every other product",
         "default": 20,
-        "info": "Badges and copy only. The real discounts are Shopify automatic discounts."
+        "info": "Badges and copy only. The real discounts are Shopify automatic discounts. 0 = only the tier products are on sale (no badge on the rest, the bag keeps the 10% / 18% rewards)."
+      },
+      {
+        "type": "text",
+        "id": "sale_note_text",
+        "label": "Bag note when there's no single %",
+        "info": "e.g. Up to 30% off selected packs"
+      },
+      {
+        "type": "text",
+        "id": "bogo_handles",
+        "label": "Buy 1 Get 1 products (handles, comma-separated)",
+        "info": "While the sale is on: these show a Buy 1 Get 1 Free badge instead of the sale, are left out of the sale minimum, and the free pack is added to the bag automatically. The Shopify BOGO discount must exist too."
+      },
+      {
+        "type": "text",
+        "id": "bogo_label",
+        "label": "Buy 1 Get 1 short name",
+        "info": "Shown in the sale card, e.g. Cheesecake slabs"
+      },
+      {
+        "type": "number",
+        "id": "sale_min_spend",
+        "label": "Minimum spend for the sale (AED, 0 = none)",
+        "default": 0,
+        "info": "Set for an order-total sale (e.g. 25% off over AED 399): cards show the badge below, the bag ladder ends at this spend."
+      },
+      {
+        "type": "text",
+        "id": "sale_badge",
+        "label": "Card badge for an order-total sale",
+        "default": "Sale"
       },
       {
         "type": "range",
@@ -418,6 +490,20 @@
         "id": "express_api",
         "label": "Delivery check address",
         "default": "https://plaay-noon-delivery.vercel.app/api/express"
+      },
+      {
+        "type": "number",
+        "id": "express_fee",
+        "label": "Express fee (AED)",
+        "default": 15,
+        "info": "Shown on the website. The checkout price is set in the delivery app (DELIVERY_FEE_AED)."
+      },
+      {
+        "type": "number",
+        "id": "express_free_over",
+        "label": "Express free from (AED)",
+        "default": 199,
+        "info": "Shown on the website. The checkout threshold is set in the delivery app (EXPRESS_FREE_OVER_AED)."
       }
     ]
   }
