@@ -133,8 +133,7 @@
       {
         "type": "text",
         "id": "cart_tier_3_label",
-        "label": "Tier 3 reward label",
-        "default": ""
+        "label": "Tier 3 reward label"
       },
       {
         "type": "header",
