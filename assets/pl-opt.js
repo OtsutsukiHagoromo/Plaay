@@ -27,9 +27,28 @@
         dotsWrap.classList.toggle('is-dark', s.getAttribute('data-dark') === 'true');
       }
     }
+    /* Slides after the first arrive with data-srcset/data-src (sections/plo-banners.liquid) so the
+       first banner gets the connection to itself. Fill them in once the page has loaded (on an idle
+       moment), or straight away if the slider moves first. */
+    var filled = false;
+    function fill() {
+      if (filled) return;
+      filled = true;
+      root.querySelectorAll('[data-srcset], [data-src]').forEach(function (el) {
+        if (el.hasAttribute('data-srcset')) { el.setAttribute('srcset', el.getAttribute('data-srcset')); el.removeAttribute('data-srcset'); }
+        if (el.hasAttribute('data-src')) { el.setAttribute('src', el.getAttribute('data-src')); el.removeAttribute('data-src'); }
+      });
+    }
+    function fillSoon() {
+      var later = window.requestIdleCallback || function (f) { setTimeout(f, 200); };
+      later(fill, { timeout: 2000 });
+    }
+    if (document.readyState === 'complete') fillSoon(); else window.addEventListener('load', fillSoon, { once: true });
+
     function go(i) {
       var s = slides[i];
       if (!s) return;
+      fill();
       track.scrollTo({ left: s.offsetLeft - track.offsetLeft, behavior: 'smooth' });
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
@@ -50,7 +69,7 @@
     }, { passive: true });
     dots.forEach(function (d, n) { d.addEventListener('click', function () { stop(); go(n); }); });
     ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) {
-      track.addEventListener(ev, stop, { passive: true });
+      track.addEventListener(ev, function () { stop(); fill(); }, { passive: true });
     });
     paint(0);
     start();

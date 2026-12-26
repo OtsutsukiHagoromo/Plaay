@@ -209,9 +209,11 @@
 
       {%- if grouped -%}
         {%- render 'plo-sale-row', view: template.suffix -%}
+        {%- assign g_seen = 0 -%}
         {%- for h in chip_handles -%}
           {%- assign gc = collections[h] -%}
           {%- if h == collection.handle or gc == blank or gc.products_count == 0 -%}{%- continue -%}{%- endif -%}
+          {%- assign g_seen = g_seen | plus: 1 -%}
           <section class="plo-range">
             <div class="plo-range__head">
               <h2 class="plo-range__t">{{ chip_labels[forloop.index0] }} <small>{{ gc.products_count }}</small></h2>
@@ -220,7 +222,10 @@
             <div class="plo-rel__row plo-range__row">
               {%- for product in gc.products limit: 50 -%}
                 {%- if product.handle == 'build-your-own-mix' -%}{%- continue -%}{%- endif -%}
-                {%- render 'plo-card', product: product, eager: false, skip_new: true, view: template.suffix -%}
+                {%- comment -%} The first row's first cards are on screen at once: load them straight away (they are the page's main image on phones). {%- endcomment -%}
+                {%- assign c_eager = false -%}
+                {%- if g_seen == 1 and forloop.index <= 3 -%}{%- assign c_eager = true -%}{%- endif -%}
+                {%- render 'plo-card', product: product, eager: c_eager, skip_new: true, view: template.suffix -%}
               {%- endfor -%}
             </div>
           </section>

@@ -35,7 +35,9 @@
             "show_rating": true,
             "chips": "",
             "sticker_big": "",
-            "sticker_small": ""
+            "sticker_small": "",
+            "image": "shopify://shop_images/plo-hero-freedom.jpg",
+            "image_mobile": "shopify://shop_images/plo-hero-freedom-m.jpg"
           }
         },
         "banner_halloween": {
@@ -143,7 +145,9 @@
             "show_rating": true,
             "chips": "",
             "sticker_big": "",
-            "sticker_small": ""
+            "sticker_small": "",
+            "image": "shopify://shop_images/plo-hero-b2.jpg",
+            "image_mobile": "shopify://shop_images/plo-hero-b2-m.jpg"
           }
         },
         "banner_b3": {
@@ -169,7 +173,9 @@
             "show_rating": true,
             "chips": "",
             "sticker_big": "",
-            "sticker_small": ""
+            "sticker_small": "",
+            "image": "shopify://shop_images/plo-hero-b3.jpg",
+            "image_mobile": "shopify://shop_images/plo-hero-b3-m.jpg"
           }
         },
         "banner_b4": {
@@ -195,7 +201,9 @@
             "show_rating": true,
             "chips": "",
             "sticker_big": "",
-            "sticker_small": ""
+            "sticker_small": "",
+            "image": "shopify://shop_images/plo-hero-b4.jpg",
+            "image_mobile": "shopify://shop_images/plo-hero-b4-m.jpg"
           }
         }
       },

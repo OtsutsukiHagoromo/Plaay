@@ -18,6 +18,8 @@
   var want = {};       /* variant id -> quantity waiting to be sent */
   var timers = {};
   var busy = 0;
+  var pending = {};    /* variant id -> quantity added on a tap, not yet confirmed by the bag */
+  var adding = 0;      /* add requests in flight (assets/pl-cart.js add) */
 
   function aed(fils) {
     var v = fils / 100;
@@ -39,10 +41,11 @@
       next[id] = { key: it.key, qty: it.quantity, unit: it.final_price };
     });
     lines = next;
+    if (!adding) pending = {};
   }
   function qtyOf(id) {
     if (want[id] !== undefined) return want[id];
-    return lines[id] ? lines[id].qty : 0;
+    return (lines[id] ? lines[id].qty : 0) + (pending[id] || 0);
   }
 
   function stepHtml(mod) {
@@ -63,7 +66,8 @@
     var nt = step.classList.contains('pl-instep--pdp') ? q + ' in bag' : String(q);
     if (n.textContent !== nt) n.textContent = nt;
     var t = step.querySelector('[data-pl-instep-t]');
-    var tt = lines[id] ? aed(lines[id].unit * q) : '';
+    var unit = lines[id] ? lines[id].unit : Number(step.getAttribute('data-unit')) || 0;
+    var tt = unit ? aed(unit * q) : '';
     if (t && t.textContent !== tt) t.textContent = tt;
     if (step.getAttribute('data-variant') !== id) step.setAttribute('data-variant', id);
   }
@@ -126,7 +130,7 @@
     loadT = setTimeout(loadNow, 120);
   }
   function loadNow() {
-    if (busy || Object.keys(timers).length) return;
+    if (busy || adding || Object.keys(timers).length) return;
     fetch(ROOT + '.js', { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
       .then(function (r) { return r.json(); })
       .then(function (c) { if (!busy && !Object.keys(timers).length) { read(c); paint(); } })
@@ -136,6 +140,8 @@
     delete timers[id];
     var line = lines[id];
     var q = want[id];
+    /* Tapped again while the first add is still on its way: wait for the bag line. */
+    if (!line && q !== undefined && pending[id]) { timers[id] = setTimeout(function () { send(id); }, 250); return; }
     if (!line || q === undefined) { delete want[id]; paint(); return; }
     busy += 1;
     fetch(ROOT + '/change.js', {
@@ -163,7 +169,7 @@
     e.stopPropagation();
     var step = b.closest('.pl-instep');
     var id = step && step.getAttribute('data-variant');
-    if (!id || !lines[id]) return;
+    if (!id || !(lines[id] || pending[id])) return;
     var q = Math.max(0, Math.min(99, qtyOf(id) + Number(b.getAttribute('data-pl-instep'))));
     want[id] = q;
     if (window.plHaptic) window.plHaptic('tap');
@@ -171,6 +177,37 @@
     clearTimeout(timers[id]);
     timers[id] = setTimeout(function () { send(id); }, 350);
   }, true);
+
+  /* Instant add: show the selector on the tap itself, confirm when the bag answers. */
+  function plain(it) {
+    if (it.selling_plan) return false;
+    var p = it.properties;
+    if (p) for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k) && k.charAt(0) !== '_') return false;
+    return true;
+  }
+  document.addEventListener('pl:cart:adding', function (e) {
+    adding += 1;
+    ((e.detail && e.detail.items) || []).forEach(function (it) {
+      if (!plain(it)) return;
+      var id = String(it.id);
+      pending[id] = (pending[id] || 0) + (Number(it.quantity) || 1);
+    });
+    paint();
+  });
+  function settle(e, ok) {
+    adding = Math.max(0, adding - 1);
+    if (!ok) {
+      ((e.detail && e.detail.items) || []).forEach(function (it) {
+        var id = String(it.id);
+        if (pending[id]) { pending[id] -= Number(it.quantity) || 1; if (pending[id] <= 0) delete pending[id]; }
+        delete want[id];
+      });
+      paint();
+    }
+    loadNow();
+  }
+  document.addEventListener('pl:cart:added', function (e) { settle(e, true); });
+  document.addEventListener('pl:cart:add-failed', function (e) { settle(e, false); });
 
   document.addEventListener('plaay:cart:updated', load);
   window.addEventListener('pageshow', function (e) { if (e.persisted) load(); });

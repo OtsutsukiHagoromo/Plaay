@@ -1,6 +1,7 @@
 {%- comment -%}
-  Speed: hold the heavy app scripts until the visitor first scrolls, taps or types, or 3.5s after the
-  page has loaded, whichever comes first, so they don't compete with the first paint.
+  Speed: hold the heavy app scripts until just after the visitor's first scroll, tap or keypress has
+  painted, or the first idle moment after load (at most 3.5s), so they don't compete with the first
+  paint or slow the first tap.
   Must sit at the top of <head>, before content_for_header and the app embeds.
 
   How: app loaders add their scripts with appendChild / insertBefore / append. Script elements whose
@@ -21,10 +22,16 @@
     var q = queue; queue = [];
     for (var i = 0; i < q.length; i++) { try { q[i](); } catch (e) {} }
   }
+  // Release after the first interaction has painted (so a first tap such as Add to bag answers at
+  // once), or on the first idle moment after load (at most 3.5s after it).
+  function afterPaint() { requestAnimationFrame(function () { setTimeout(release, 120); }); }
   ['pointerdown', 'keydown', 'touchstart', 'scroll', 'wheel'].forEach(function (ev) {
-    window.addEventListener(ev, release, { once: true, passive: true });
+    window.addEventListener(ev, afterPaint, { once: true, passive: true });
   });
-  window.addEventListener('load', function () { setTimeout(release, 3500); });
+  window.addEventListener('load', function () {
+    if (window.requestIdleCallback) requestIdleCallback(release, { timeout: 3500 });
+    else setTimeout(release, 3500);
+  });
   function held(n) { return n && n.tagName === 'SCRIPT' && n.src && LATER.test(n.src); }
   function wrap(proto, name) {
     var orig = proto[name];
@@ -49,3 +56,23 @@
   window.plLater = function (fn) { if (released) fn(); else queue.push(fn); };
 })();
 </script>
+{%- unless template.name == 'product' -%}
+{%- comment -%}
+  Judge.me: its storefront script (a 177 KB download, run on every page) shows nothing here: the
+  reviews on product pages are read from Judge.me's metafields on the server. Outside product
+  pages, switch it off with Judge.me's own off switch (a hostname allow-list it checks before
+  loading), so the code is never fetched. Product pages keep it.
+{%- endcomment -%}
+<script>
+(function () {
+  var v;
+  try {
+    Object.defineProperty(window, 'jdgmSettings', {
+      configurable: true,
+      get: function () { return v; },
+      set: function (x) { if (x && typeof x === 'object') x.hostname_allowlist = 'off.invalid'; v = x; }
+    });
+  } catch (e) {}
+})();
+</script>
+{%- endunless -%}

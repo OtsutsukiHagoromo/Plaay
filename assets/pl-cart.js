@@ -778,6 +778,14 @@
       btn.setAttribute('aria-busy', 'true');
     }
     var flight = opts.from ? fly(opts.from, opts.fallback || btn) : Promise.resolve();
+    /* Instant feedback (quick-commerce style): the bag count goes up and the in-bag selector
+       (assets/pl-instep.js) appears on this tap; the request confirms in the background and a
+       failure puts both back. */
+    var addedQty = 0;
+    items.forEach(function (it) { addedQty += Number(it.quantity) || 1; });
+    var before = readCount();
+    if (before != null) syncCount(before + addedQty);
+    document.dispatchEvent(new CustomEvent('pl:cart:adding', { detail: { items: items } }));
     var request = send(ADD_URL, { items: items, sections: wanted() });
     return Promise.all([request, flight]).then(function (r) {
       paint(r[0].sections);
@@ -787,13 +795,15 @@
         btn.classList.add('is-added');
         setTimeout(function () { btn.classList.remove('is-added'); }, 1400);
       }
-      document.dispatchEvent(new CustomEvent('pl:cart:added'));
+      document.dispatchEvent(new CustomEvent('pl:cart:added', { detail: { items: items } }));
       // The bag stays closed after an add (the fly-to-bag animation and the bag count are the
       // feedback); pass { open: true } to open it anyway.
       if (opts.open === true) openOrGo();
       return r[0];
     }, function (err) {
       if (btn) { btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy'); }
+      syncCount();
+      document.dispatchEvent(new CustomEvent('pl:cart:add-failed', { detail: { items: items } }));
       toast(err.status === 422 ? err.message : 'Could not add to your bag. Please try again.');
       return null;
     });
