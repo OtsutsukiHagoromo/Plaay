@@ -670,8 +670,8 @@
      plaay-cart-gift-prompt.js and plaay-gift.js leave it alone, and asking for the re-rendered
      drawer / cart page in the same response (Section Rendering API), so nothing is fetched twice.
 
-     - add(items, opts): the fly-to-bag animation runs while the request is in flight; the drawer
-       opens as soon as both are done. Used by the product page, cards, tiles, the drawer picks.
+     - add(items, opts): the fly-to-bag animation runs while the request is in flight; the bag
+       re-renders when both are done but stays closed ({ open: true } opens it). Used by the product page, cards, tiles, the drawer picks.
      - Quantity steppers, typed quantities and remove buttons are taken over in the capture
        phase (the legacy cart-items module would grey the whole bag out on every tap). The line
        updates on the spot: new quantity, line price, bag count; a removed line folds away.
@@ -788,7 +788,9 @@
         setTimeout(function () { btn.classList.remove('is-added'); }, 1400);
       }
       document.dispatchEvent(new CustomEvent('pl:cart:added'));
-      if (opts.open !== false) openOrGo();
+      // The bag stays closed after an add (the fly-to-bag animation and the bag count are the
+      // feedback); pass { open: true } to open it anyway.
+      if (opts.open === true) openOrGo();
       return r[0];
     }, function (err) {
       if (btn) { btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy'); }

@@ -365,14 +365,10 @@
 
   /* ---------- bag: the theme's cart drawer ----------
      The bag icon is left to the theme (it opens the cart drawer). Adding from the product form
-     or a card "+" refreshes the drawer and opens it; without the drawer, go to the cart page. */
+     or a card "+" refreshes the bag but leaves it closed: the fly-to-bag animation is the cue. */
   function openBag() {
     var pc = window.plCart;
-    if (pc && document.querySelector('cart-drawer')) {
-      pc.refresh().then(function () { pc.open(); });
-    } else {
-      window.location.href = (window.routes || {}).cart_url || '/cart';
-    }
+    if (pc && pc.refresh) pc.refresh();
   }
   /* Fly-to-bag: a small copy of the product photo arcs from where it was added to the bag
      icon (the drawer then slides in). Purely decorative; skipped for reduced motion or when

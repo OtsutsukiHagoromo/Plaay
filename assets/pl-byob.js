@@ -190,7 +190,7 @@
     if (!items.length) return;
 
     if (window.plCart && window.plCart.add) {
-      window.plCart.add(items, { button: addBtn }).then(function (r) { if (r) done(); });
+      window.plCart.add(items, { button: addBtn, from: addBtn }).then(function (r) { if (r) done(); });
       return;
     }
 

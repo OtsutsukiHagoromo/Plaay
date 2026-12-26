@@ -57,16 +57,6 @@
   }
 
   /* ---------- cart drawer ---------- */
-  function openDrawer() {
-    if (window.plCart && window.plCart.open) { window.plCart.open(); return; }
-    var sd = document.querySelector('site-drawers');
-    if (sd && 'activeDrawer' in sd) {
-      if (sd.activeDrawer !== 'cart') sd.activeDrawer = 'cart';
-      return;
-    }
-    var trigger = document.querySelector('[data-drawer-trigger="cart"]');
-    if (trigger) trigger.click();
-  }
   function drawerOpen() {
     var cd = document.querySelector('cart-drawer');
     return document.body.classList.contains('overflow-hidden') || !!(cd && cd.classList.contains('active'));
@@ -463,7 +453,6 @@
       setBtnState('adding');
       setCta('Adding…');
       var p = addToCart(v.id, state.qty, planId);
-      openDrawer();
       p.then(function () {
         setBtnState('added');
         setCta('Added');
@@ -547,7 +536,7 @@
     var input = qa.querySelector('input[name="quantity"]');
     btn.disabled = true;
     addToCart(qa.getAttribute('data-id'), input ? input.value : 1, undefined)
-      .then(function () { openDrawer(); btn.disabled = false; })
+      .then(function () { btn.disabled = false; })
       .catch(function () { btn.disabled = false; });
   });
 

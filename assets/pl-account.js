@@ -21,13 +21,6 @@
     });
   }
 
-  function openCartDrawer() {
-    if (window.plCart && window.plCart.open) { window.plCart.open(); return; }
-    var sd = document.querySelector('site-drawers');
-    if (sd && sd.activeDrawer !== undefined) { sd.activeDrawer = 'cart'; return; }
-    var cd = document.querySelector('cart-drawer');
-    if (cd) { cd.classList.add('active'); document.body.classList.add('overflow-hidden'); }
-  }
 
   /* ---------- 1. reorder ---------- */
   document.addEventListener('click', function (e) {
@@ -63,7 +56,6 @@
         btn.disabled = false;
         label.textContent = 'Added';
         setTimeout(function () { label.textContent = original; }, 1200);
-        openCartDrawer();
         document.dispatchEvent(new CustomEvent('plaay:cart:updated'));
       })
       .catch(function (err) {
