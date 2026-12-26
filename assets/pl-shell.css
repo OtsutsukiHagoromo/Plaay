@@ -58,7 +58,7 @@ body.pl-lock { overflow: hidden; }
    The section wrapper and the .pl-shell div generate no boxes, so <header> is a direct
    flow child of <body>: sticky works for the whole page and the fixed sheets are not
    trapped inside the header's stacking context. */
-#shopify-section-pl-header, .pl-shell { display: contents; }
+#shopify-section-pl-header, [id^="shopify-section-sections--"][id$="__pl-header"], .pl-shell { display: contents; }
 .pl-header {
   position: sticky; top: 0; z-index: var(--pl-z-header);
   height: var(--pl-header-h);

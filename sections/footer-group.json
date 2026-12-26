@@ -1,0 +1,23 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "pl-footer": {
+      "type": "pl-footer",
+      "settings": {
+        "news_title": "Get the Good Stuff First",
+        "about": "Clean chocolate snacks with zero refined sugar. Made in the UAE by a nutritionist.",
+        "mail_heading": "Plaay mail",
+        "mail_text": "Fresh drops, flavour votes and a code for your first order.",
+        "delivery_line": "Free delivery AED 99+ · 1–2 day UAE-wide",
+        "halal_line": "Halal certified",
+        "payment_line": "Visa · Mastercard · Apple Pay",
+        "instagram_url": "https://www.instagram.com/shopplaay",
+        "tiktok_url": ""
+      }
+    }
+  },
+  "order": [
+    "pl-footer"
+  ]
+}

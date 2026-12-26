@@ -16,9 +16,7 @@
     assign rewards_live = true
   endif
 
-  if settings.eid_sale_enabled
-    assign gift_threshold = settings.eid_tier_1_spend | default: 250 | times: 100
-  elsif rewards_live
+  if rewards_live
     comment
       The gift goes with the first live tier whose label mentions it. No such tier (Oct 2026
       ladder: 10% / 18%, no gift) puts the threshold out of reach, which also takes any gift

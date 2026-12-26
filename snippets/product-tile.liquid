@@ -33,45 +33,7 @@
     class="content_container flex flex-col items-center justify-between pt-9 p-4 px-5 h-full w-full rounded-xl z-5 relative {% if grey_background %} bg-grey-f5 {% else %} bg-white {% endif %} | md:justify-between"
     id="add-to-cart-{{ product.selected_or_first_available_variant.id }}-{{ section.id }}"
     data-title="{{ product.title }}">
-    {%- liquid
-      assign summer_active = false
-      if settings.summer_sale_enabled
-        assign s_now = 'now' | date: '%s' | times: 1
-        assign s_end = '2026-08-01T00:00:00+04:00' | date: '%s' | times: 1
-        if s_now < s_end
-          assign summer_active = true
-        endif
-      endif
-      assign fd_active = false
-      if settings.fathers_day_sale_enabled
-        assign fd_now = 'now' | date: '%s' | times: 1
-        assign fd_start = '2026-06-21T00:00:00+04:00' | date: '%s' | times: 1
-        assign fd_end = '2026-06-22T00:00:00+04:00' | date: '%s' | times: 1
-        if fd_now >= fd_start and fd_now < fd_end
-          assign fd_active = true
-        endif
-      endif
-      assign bts_active = false
-      if settings.bts_sale_enabled
-        assign bts_now = 'now' | date: '%s' | times: 1
-        assign bts_start = '2026-08-29T00:00:00+04:00' | date: '%s' | times: 1
-        assign bts_end = '2026-09-01T00:00:00+04:00' | date: '%s' | times: 1
-        if bts_now >= bts_start and bts_now < bts_end
-          assign bts_active = true
-        endif
-      endif
-    -%}
-    {%- if bts_active -%}
-      <span class="plaay-badge plaay-badge--sale">20% Off</span>
-    {%- elsif summer_active -%}
-      <span class="plaay-badge plaay-badge--sale">30% Off</span>
-    {%- elsif fd_active -%}
-      <span class="plaay-badge plaay-badge--sale">30% Off</span>
-    {%- elsif settings.eid_sale_enabled -%}
-      <span class="plaay-badge plaay-badge--sale">Eid Sale</span>
-    {%- else -%}
-      {%- render 'plaay-badge', product: product -%}
-    {%- endif -%}
+    {%- render 'plaay-badge', product: product -%}
     {%- render 'plaay-wishlist-heart', product: product -%}
     <div class="relative flex flex-col justify-between w-full h-full product_flip_front z-5">
       {% comment %} hidden selects {% endcomment %}

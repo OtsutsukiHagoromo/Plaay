@@ -48,15 +48,6 @@
   elsif sale_on contains '1' and settings.sale_default_pct > 0
     # Sitewide sale: free delivery is the only stop (the sale replaces the % rewards).
     assign sale_ladder = true
-  elsif settings.eid_sale_enabled
-    assign a1 = settings.eid_tier_1_spend | default: 250
-    assign l1 = settings.eid_tier_1_label | default: '20% Off + Mystery Gift'
-    assign a2 = settings.eid_tier_2_spend | default: 400
-    assign l2 = settings.eid_tier_2_label | default: '25% Off + Mystery Gift'
-    assign a3 = settings.eid_tier_3_spend | default: 600
-    assign l3 = settings.eid_tier_3_label | default: '30% Off + Mystery Gift'
-    assign amounts = amounts | append: ',' | append: a1 | append: ',' | append: a2 | append: ',' | append: a3
-    assign labels = labels | append: '|' | append: l1 | append: '|' | append: l2 | append: '|' | append: l3
   elsif rewards_live
     assign a1 = settings.cart_tier_1_spend | default: 250
     assign l1 = settings.cart_tier_1_label | default: '7% off'

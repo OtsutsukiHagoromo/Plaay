@@ -1,0 +1,132 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "pl-announcement": {
+      "type": "pl-announcement",
+      "settings": {
+        "hide_mobile": false,
+        "with_ladder": true
+      },
+      "blocks": {
+        "msg_halloween_1": {
+          "type": "message",
+          "settings": {
+            "text": "🎃 Halloween sale: up to 30% off, this week only",
+            "url": "shopify://collections/shop-all"
+          },
+          "disabled": true
+        },
+        "msg_halloween_2": {
+          "type": "message",
+          "settings": {
+            "text": "30% off variety packs. 25% off mix packs. 20% off the rest.",
+            "url": "shopify://collections/variety-packs"
+          },
+          "disabled": true
+        },
+        "msg_mix": {
+          "type": "message",
+          "settings": {
+            "text": "New: Build your own mix · pick any 6+ truffles & slabs →",
+            "url": "shopify://products/build-your-own-mix"
+          }
+        }
+      },
+      "block_order": [
+        "msg_mix",
+        "msg_halloween_1",
+        "msg_halloween_2"
+      ]
+    },
+    "pl-header": {
+      "type": "pl-header",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Shop",
+            "url": "/collections/shop-all",
+            "mega": true
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Slabs",
+            "url": "/collections/new-chocolate-slabs",
+            "mega": false
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Truffles",
+            "url": "/collections/chocolate-truffles",
+            "mega": false
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Bars",
+            "url": "/collections/chocolate-bars",
+            "mega": false
+          }
+        },
+        "link_8": {
+          "type": "link",
+          "settings": {
+            "label": "Variety Packs",
+            "url": "/collections/variety-packs",
+            "mega": false
+          }
+        },
+        "link_7": {
+          "type": "link",
+          "settings": {
+            "label": "Build Your Own Mix",
+            "url": "/products/build-your-own-mix",
+            "mega": false
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "Subscribe & Save",
+            "url": "/pages/subscribe-save",
+            "mega": false
+          }
+        },
+        "link_6": {
+          "type": "link",
+          "settings": {
+            "label": "Our Story",
+            "url": "/pages/for-the-geeks-1",
+            "mega": false
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_4",
+        "link_2",
+        "link_3",
+        "link_8",
+        "link_7",
+        "link_5",
+        "link_6"
+      ],
+      "settings": {
+        "mega_title": "Subscribe & save 15%",
+        "mega_text": "Your favourites every 4 weeks with free delivery. Skip or cancel any time.",
+        "mega_btn_label": "How it works",
+        "mega_btn_url": ""
+      }
+    }
+  },
+  "order": [
+    "pl-announcement",
+    "pl-header"
+  ]
+}

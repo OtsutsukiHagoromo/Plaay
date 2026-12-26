@@ -207,22 +207,15 @@
     <body class="pl-body pl-has-tabbar template-{{ template | remove: '.' }}{% if plo_skin != blank %} template-{{ template.name }}{% endif %}{% if pl_is_legacy %} pl-legacy{% endif %}{% if plo_skin != blank %} pl-skin-{{ plo_skin }}{% endif %}">
     {%- render 'icon-sprite' -%}
     <a class="plaay-skip-link" href="#main">Skip to content</a>
-    {% section 'pl-announcement' %}
-    {% section 'pl-header' %}
+    {% sections 'header-group' %}
     <main id="main" role="main">
       <div class="page-overlay transition-all duration-300 bg-black w-full h-full fixed opacity-0 invisible z-10 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
       {{ content_for_layout }}
     </main>
     {% render 'cookie-banner' %}
     {%- render 'gift-js' -%}
-    {%- comment -%}
-      Sale countdown timers: only while their sale can show (the banners gate themselves the
-      same way), so ended campaigns no longer run a timer on every page.
-    {%- endcomment -%}
-    {%- if settings.eid_sale_enabled -%}{%- render 'plaay-eid-countdown-js' -%}{%- endif -%}
-    {%- comment -%} Summer sale (ended 1 Aug 2026): countdown removed; snippets/plaay-summer-* kept for next year. {%- endcomment -%}
     {%- render 'drawers' -%}
-    {% section 'pl-footer' %}
+    {% sections 'footer-group' %}
 
     {%- comment -%}
       The old webpack loader (lazysizes plus [data-module] scripts) is only needed by the legacy
