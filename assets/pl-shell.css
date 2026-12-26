@@ -586,6 +586,13 @@ html { -webkit-tap-highlight-color: transparent; }
    new photo simply covers it (no see-through double image). Until the new photo has arrived the
    card photo stays visible, so there is never an empty frame. */
 ::view-transition-old(pl-photo), ::view-transition-new(pl-photo) { animation: none; mix-blend-mode: normal; height: 100%; object-fit: cover; }
+/* The product page's first photo carries the name from the first frame (a script would be too late);
+   a tapped card photo takes it on the page being left (assets/pl-opt.js). When only one side has a
+   photo (e.g. leaving a product page for the home page), it just fades. */
+.plo-gal__main .plo-gal__img, [data-plo-phtrack] > img:first-child { view-transition-name: pl-photo; }
+::view-transition-old(pl-photo):only-child { animation: pl-vt-fade var(--pl-dur-1) ease both; }
+::view-transition-new(pl-photo):only-child { animation: pl-vt-in var(--pl-dur-2) var(--pl-ease-out) both; }
+@keyframes pl-vt-fade { to { opacity: 0; } }
 @keyframes pl-vt-in { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) {
 @view-transition { navigation: none; }

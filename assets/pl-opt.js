@@ -777,30 +777,7 @@
     });
   }
 
-  /* Page transitions (cross-document View Transitions, Chrome/Edge/Safari 18+): the product
-     photo the visitor tapped morphs into the product page's first photo. The name is set on
-     the clicked card only (names must be unique), and on the gallery's first photo when the
-     product page is revealed. */
-  function initTransitions() {
-    var card = null;
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href*="/products/"]');
-      if (!a || e.defaultPrevented) return;
-      var c = a.closest('.plo-card, .plo-tile, .pl-search__row');
-      var img = c && c.querySelector('img');
-      if (card) card.style.viewTransitionName = '';
-      if (img) { img.style.viewTransitionName = 'pl-photo'; card = img; }
-    }, true);
-    window.addEventListener('pageshow', function () { if (card) { card.style.viewTransitionName = ''; card = null; } });
-    window.addEventListener('pagereveal', function (e) {
-      if (!e.viewTransition) return;
-      var hero = document.querySelector('[data-plo-phtrack] img, .plo-gal__main .plo-gal__img');
-      if (!hero) return;
-      hero.style.viewTransitionName = 'pl-photo';
-      e.viewTransition.finished.then(function () { hero.style.viewTransitionName = ''; });
-    });
-  }
-  initTransitions();
+  /* Page transitions: the card photo -> product photo morph lives in assets/pl-app.js. */
 
   /* Lazy photos fade in when they arrive. Only images still loading get the class, so cached
      and above-the-fold photos never flicker. */

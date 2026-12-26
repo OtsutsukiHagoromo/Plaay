@@ -77,8 +77,13 @@
     if (t) haptic('tap');
   }, true);
 
-  /* ---------- photo morph: card -> product page ---------- */
+  /* ---------- photo morph: card -> product page ----------
+     The product page's first photo is named pl-photo in CSS (assets/pl-shell.css), so it is ready
+     on the first frame. The tapped card photo takes the name as the page is left; on a product page
+     the gallery photo gives its name up first (names must be unique on a page). */
+  var HERO = '.plo-gal__main .plo-gal__img, [data-plo-phtrack] > img:first-child';
   var lastPhoto = null;
+  var renamed = [];
   doc.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="/products/"]');
     if (!a) return;
@@ -90,10 +95,16 @@
     var to = (e.activation && e.activation.entry && e.activation.entry.url) || '';
     if (to.indexOf('/products/') < 0) return;
     var r = lastPhoto.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < window.innerHeight) lastPhoto.style.viewTransitionName = 'pl-photo';
+    if (!(r.bottom > 0 && r.top < window.innerHeight)) return;
+    Array.prototype.forEach.call(doc.querySelectorAll(HERO), function (h) {
+      if (h !== lastPhoto) { h.style.viewTransitionName = 'none'; renamed.push(h); }
+    });
+    lastPhoto.style.viewTransitionName = 'pl-photo';
   });
   window.addEventListener('pageshow', function () {
     if (lastPhoto) { lastPhoto.style.viewTransitionName = ''; lastPhoto = null; }
+    renamed.forEach(function (h) { h.style.viewTransitionName = ''; });
+    renamed = [];
   });
 
   /* ---------- bag drawer: swipe right to close (phones) ----------

@@ -27,16 +27,7 @@
 {%- endfor %}
 <script>
   (function () {
-    /* Product page reached through a page transition: its gallery photo takes the name the tapped
-       card photo had (assets/pl-app.js), so the photo grows into place. Must listen before the
-       first paint, hence inline. */
-    window.addEventListener('pagereveal', function (e) {
-      if (!e.viewTransition || location.pathname.indexOf('/products/') < 0) return;
-      var img = document.querySelector('[data-plo-phtrack] img, .plo-gal__img');
-      if (!img) return;
-      img.style.viewTransitionName = 'pl-photo';
-      e.viewTransition.finished.then(function () { img.style.viewTransitionName = ''; }, function () { img.style.viewTransitionName = ''; });
-    });
+    /* The product page's gallery photo is named for the page transition in CSS (assets/pl-shell.css). */
     var app = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
     if (!app) return;
     document.documentElement.classList.add('pl-app');
