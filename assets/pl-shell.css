@@ -671,3 +671,26 @@ body.pl-inv-open { overflow: hidden; }
 .plo-sale--byob { max-width: 520px; }
 .pl-byob__copy .plo-salebadge { margin: 10px 0 4px; }
 .plo-salebadge em { font-style: normal; }
+
+/* In-bag quantity selector (assets/pl-instep.js): a pack already in the bag shows  −  N  +
+   in place of "Add to bag". Same yellow pill as the button it replaces. */
+.pl-instep-off { display: none !important; }
+.pl-instep-row { position: relative; }
+.pl-instep-ghost { position: absolute !important; inset: 0; visibility: hidden; pointer-events: none; }
+.pl-instep { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 42px; padding: 0 4px; border-radius: 999px; background: var(--pl-yellow, #FFB600); color: var(--pl-navy, #081D48); font-family: var(--pl-font, inherit); -webkit-user-select: none; user-select: none; }
+.pl-instep__b { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 100%; padding: 0; border: 0; border-radius: 999px; background: transparent; color: inherit; font: 900 24px/1 var(--pl-font, inherit); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.pl-instep__b:active { transform: scale(.88); }
+@media (hover: hover) { .pl-instep__b:hover { background: rgba(8, 29, 72, .08); } }
+.pl-instep__n { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; line-height: 1.1; }
+.pl-instep__n b { font-size: 16px; font-weight: 900; }
+.pl-instep__n small { margin-top: 2px; font-size: 12px; font-weight: 700; opacity: .8; }
+.pl-instep--pdp { flex: 1; height: 54px; padding: 0 6px; border: 2px solid var(--pl-navy, #081D48); box-shadow: 0 3px 0 var(--pl-navy, #081D48); }
+.pl-instep--pdp .pl-instep__b { width: 48px; font-size: 28px; }
+.pl-instep--pdp .pl-instep__n b { font-size: 18px; }
+.pl-instep--sticky { width: auto; min-width: 128px; height: 44px; border: 2px solid var(--pl-navy, #081D48); box-shadow: 0 3px 0 var(--pl-navy, #081D48); flex: none; }
+.pl-instep--sticky .pl-instep__b { width: 38px; }
+
+/* Homepage product tabs (sections/plo-products): "View all …" under each tab's products. */
+.plo-tabpan__all { grid-column: 1 / -1; display: flex; justify-content: center; margin: 0; }
+.plo-tabpan__all a { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border: 1.5px solid var(--pl-navy, #081D48); border-radius: 999px; background: #fff; color: var(--pl-navy, #081D48); font-family: var(--pl-font, inherit); font-size: 13px; font-weight: 800; letter-spacing: .04em; line-height: 1; text-transform: uppercase; text-decoration: none; }
+@media (hover: hover) { .plo-tabpan__all a:hover { background: var(--pl-navy, #081D48); color: #fff; } }

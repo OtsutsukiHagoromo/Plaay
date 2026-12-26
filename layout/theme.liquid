@@ -385,6 +385,7 @@
       {%- endif -%}
       {%- if plo_skin != blank -%}
         <script defer src="{{ 'pl-opt.js' | asset_url }}"></script>
+        <script defer src="{{ 'pl-instep.js' | asset_url }}"></script>
         {%- comment -%}
           Instant navigation: product and collection pages are fetched when a link is hovered or
           pressed (prefetch), and prerendered on press (conservative). Browsers without support

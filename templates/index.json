@@ -277,14 +277,16 @@
           "type": "tab",
           "settings": {
             "label": "Variety",
-            "collection": "variety-packs"
+            "collection": "variety-packs",
+            "all_label": "View all variety packs"
           }
         },
         "t_li": {
           "type": "tab",
           "settings": {
             "label": "Limited",
-            "collection": "limited-editions"
+            "collection": "limited-editions",
+            "all_label": "View all limited editions"
           }
         }
       },
@@ -310,6 +312,7 @@
         "link_url": "/collections/shop-all",
         "pad_bottom": false,
         "tab_label": "Bestsellers",
+        "all_label": "View all chocolates",
         "mix_pos": 0
       }
     },

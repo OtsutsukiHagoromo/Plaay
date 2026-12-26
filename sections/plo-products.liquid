@@ -55,6 +55,9 @@
         {%- endif -%}
       {%- endfor -%}
       {{ mix_html }}
+      {%- if tabs.size > 0 and s.link_url != blank -%}
+        <p class="plo-tabpan__all"><a href="{{ s.link_url }}">{{ s.all_label | default: 'View all' }} &rarr;</a></p>
+      {%- endif -%}
     </div>
     {%- for b in tabs -%}
       <div class="plo-grid plo-tabpan" data-plo-tabpan="{{ forloop.index }}" hidden>
@@ -70,6 +73,10 @@
           {%- assign n = n | plus: 1 -%}
         {%- endfor -%}
         {%- endfor -%}
+        {%- if b.settings.collection != blank -%}
+          {%- capture all_t -%}View all {{ b.settings.label | downcase }}{%- endcapture -%}
+          <p class="plo-tabpan__all"><a href="{{ b.settings.collection.url }}">{{ b.settings.all_label | default: all_t }} &rarr;</a></p>
+        {%- endif -%}
       </div>
     {%- endfor -%}
   </div>
@@ -89,12 +96,14 @@
     { "type": "url", "id": "link_url", "label": "Link" },
     { "type": "checkbox", "id": "pad_bottom", "label": "Space below (last section on the page)", "default": false },
     { "type": "range", "id": "mix_pos", "label": "Build your own mix card position (0 = off)", "min": 0, "max": 8, "step": 1, "default": 0 },
-    { "type": "text", "id": "tab_label", "label": "First tab label (when tabs are added)", "default": "Bestsellers" }
+    { "type": "text", "id": "tab_label", "label": "First tab label (when tabs are added)", "default": "Bestsellers" },
+    { "type": "text", "id": "all_label", "label": "First tab: link under the products", "info": "Goes to the Link above. Blank: View all" }
   ],
   "blocks": [
     { "type": "tab", "name": "Tab", "settings": [
       { "type": "text", "id": "label", "label": "Label", "default": "Truffles" },
-      { "type": "collection", "id": "collection", "label": "Collection" } ] }
+      { "type": "collection", "id": "collection", "label": "Collection" },
+      { "type": "text", "id": "all_label", "label": "Link under the products", "info": "Blank: View all + the label" } ] }
   ]
 }
 {% endschema %}
