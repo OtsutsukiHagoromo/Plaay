@@ -789,14 +789,14 @@
       var c = a.closest('.plo-card, .plo-tile, .pl-search__row');
       var img = c && c.querySelector('img');
       if (card) card.style.viewTransitionName = '';
-      if (img) { img.style.viewTransitionName = 'plo-photo'; card = img; }
+      if (img) { img.style.viewTransitionName = 'pl-photo'; card = img; }
     }, true);
     window.addEventListener('pageshow', function () { if (card) { card.style.viewTransitionName = ''; card = null; } });
     window.addEventListener('pagereveal', function (e) {
       if (!e.viewTransition) return;
-      var hero = document.querySelector('[data-plo-phtrack] img');
+      var hero = document.querySelector('[data-plo-phtrack] img, .plo-gal__main .plo-gal__img');
       if (!hero) return;
-      hero.style.viewTransitionName = 'plo-photo';
+      hero.style.viewTransitionName = 'pl-photo';
       e.viewTransition.finished.then(function () { hero.style.viewTransitionName = ''; });
     });
   }

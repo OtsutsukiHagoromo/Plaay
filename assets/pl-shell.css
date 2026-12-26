@@ -575,12 +575,17 @@ html { -webkit-tap-highlight-color: transparent; }
 @view-transition { navigation: auto; }
 .pl-header { view-transition-name: pl-header; }
 .pl-tabbar { view-transition-name: pl-tabbar; }
-::view-transition-old(root) { animation: pl-vt-out var(--pl-dur-1) ease both; }
+/* The old page stays put underneath while the new one fades and rises over it, so there is
+   no washed-out moment where both are half transparent. */
+::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { animation: pl-vt-in var(--pl-dur-2) var(--pl-ease-out) both; }
 ::view-transition-group(pl-header), ::view-transition-group(pl-tabbar) { animation-duration: var(--pl-dur-1); }
 ::view-transition-group(pl-photo) { animation-duration: var(--pl-dur-3); animation-timing-function: var(--pl-ease-out); }
-::view-transition-image-pair(pl-photo) { border-radius: 16px; overflow: hidden; }
-@keyframes pl-vt-out { to { opacity: 0; } }
+::view-transition-image-pair(pl-photo) { border-radius: 16px; overflow: hidden; isolation: auto; }
+/* Photo morph: the card photo is drawn beneath the product page photo and both move together; the
+   new photo simply covers it (no see-through double image). Until the new photo has arrived the
+   card photo stays visible, so there is never an empty frame. */
+::view-transition-old(pl-photo), ::view-transition-new(pl-photo) { animation: none; mix-blend-mode: normal; height: 100%; object-fit: cover; }
 @keyframes pl-vt-in { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) {
 @view-transition { navigation: none; }
