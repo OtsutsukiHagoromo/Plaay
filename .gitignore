@@ -13,3 +13,5 @@ build/
 .theme-check-cache/
 
 *.log
+__pycache__/
+*.pyc
