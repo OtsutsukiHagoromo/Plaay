@@ -1,0 +1,59 @@
+{%- comment -%}
+  Prints product handles that go well with the given ones, best first, separated by |.
+  The pairs come from Theme settings → Bag & delivery → "Product pairings" (settings.pl_pairs), one
+  product per line:   handle: suggestion, suggestion, suggestion
+  A line starting with * is used last, for products without a line and to fill up.
+  With several products, the first suggestion of each comes first, then the second of each...
+  The caller checks that a product is available. Nothing in `seeds` or `skip` is ever printed.
+  Usage: {%- render 'pl-pairs', seeds: 'bar-bunch|truffle-mix', skip: '' -%}
+{%- endcomment -%}
+{%- liquid
+  assign rows = settings.pl_pairs | newline_to_br | strip_newlines | split: '<br />'
+  assign seed_list = seeds | split: '|' | uniq
+  assign used = '|' | append: seeds | append: '|' | append: skip | append: '|'
+  assign lists = ''
+  assign rest = ''
+  for sd in seed_list
+    for row in rows
+      assign bits = row | split: ':'
+      assign k = bits[0] | strip
+      if k == sd
+        assign lists = lists | append: bits[1] | append: ';'
+        break
+      endif
+    endfor
+  endfor
+  for row in rows
+    assign bits = row | split: ':'
+    assign k = bits[0] | strip
+    if k == '*'
+      assign rest = bits[1]
+      break
+    endif
+  endfor
+  assign list_arr = lists | split: ';'
+  for n in (0..3)
+    for l in list_arr
+      assign hs = l | split: ','
+      assign h = hs[n] | strip
+      assign key = '|' | append: h | append: '|'
+      if h != blank
+        unless used contains key
+          echo h | append: '|'
+          assign used = used | append: h | append: '|'
+        endunless
+      endif
+    endfor
+  endfor
+  assign hs = rest | split: ','
+  for x in hs
+    assign h = x | strip
+    assign key = '|' | append: h | append: '|'
+    if h != blank
+      unless used contains key
+        echo h | append: '|'
+        assign used = used | append: h | append: '|'
+      endunless
+    endif
+  endfor
+-%}

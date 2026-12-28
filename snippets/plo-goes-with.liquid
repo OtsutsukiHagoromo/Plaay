@@ -1,0 +1,52 @@
+{%- comment -%}
+  Product page, under "Add to bag": up to two products that go well with this one, each with a
+  one-tap "+" (the sitewide quick add, [data-plo-quick]). Pairs: snippets/pl-pairs.
+  Products already in the bag and sold-out ones are left out. Build Your Own Mix gets a link, because
+  a mix is chosen on its own page.
+  Usage: {% render 'plo-goes-with', product: product %}
+{%- endcomment -%}
+{%- liquid
+  assign bag = ''
+  for it in cart.items
+    assign bag = bag | append: it.product.handle | append: '|'
+  endfor
+  capture pairs
+    render 'pl-pairs', seeds: product.handle, skip: bag
+  endcapture
+  assign pair_list = pairs | strip | split: '|'
+  assign shown = 0
+-%}
+{%- capture rows -%}
+  {%- for h in pair_list -%}
+    {%- if shown >= 2 -%}{%- break -%}{%- endif -%}
+    {%- assign p = all_products[h] -%}
+    {%- if p == blank or p.available == false -%}{%- continue -%}{%- endif -%}
+    {%- assign pv = p.selected_or_first_available_variant -%}
+    {%- assign shown = shown | plus: 1 -%}
+    {%- capture gk -%}{%- render 'plo-photo-key', handle: p.handle -%}{%- endcapture -%}{%- assign gk = gk | strip -%}
+    <li class="plo-gw__i plo-tile">
+      <a class="plo-gw__pic" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+        {%- if gk != blank -%}{%- render 'pl-photo', key: gk, n: 1, alt: '', size: 200 -%}
+        {%- elsif p.featured_image -%}{{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+      </a>
+      <span class="plo-gw__t">
+        <a href="{{ p.url }}">{{ p.title | escape }}</a>
+        <small>
+          {%- if p.handle == 'build-your-own-mix' -%}Pick any 6 or more
+          {%- else -%}{%- unless p.has_only_default_variant -%}{{ pv.title | downcase | replace: ' x ', ' × ' | escape }} · {% endunless -%}{%- render 'plaay-aed', fils: pv.price -%}{%- endif -%}
+        </small>
+      </span>
+      {%- if p.handle == 'build-your-own-mix' -%}
+        <a class="plo-gw__add plo-btn" href="{{ p.url }}">Build</a>
+      {%- else -%}
+        <button type="button" class="plo-gw__add plo-btn" data-plo-quick="{{ pv.id }}" aria-label="Add {{ p.title | escape }} to bag">Add</button>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+  <div class="plo-gw">
+    <p class="plo-gw__h">Goes well with</p>
+    <ul class="plo-gw__l">{{ rows }}</ul>
+  </div>
+{%- endif -%}

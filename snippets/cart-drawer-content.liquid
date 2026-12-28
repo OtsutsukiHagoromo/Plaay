@@ -198,45 +198,59 @@
     {%- if next_label != '' and cart.item_count > 0 -%}
       {%- liquid
         comment
-          Next-reward preview: up to 3 products that close the gap on their own (cheapest first,
-          price >= what is missing), else the 3 priciest. Not already in the bag, available,
-          no gift. Taps add through assets/pl-cart.js ([data-pl-gap-add]).
+          Next-reward preview: up to 3 products to reach the next reward. First the ones that close the
+          gap on their own (the cheapest, then what goes with the bag, then the rest by price); if nothing
+          does, what goes with the bag, then the priciest. Prices are those of the pack that "+" adds.
+          Not already in the bag, available, no gift, no Build Your Own Mix (it needs 6+ pieces).
+          Taps add through assets/pl-cart.js ([data-pl-gap-add]).
         endcomment
         assign in_bag = ''
         for it in cart.items
-          assign in_bag = in_bag | append: ',' | append: it.product_id | append: ','
+          assign in_bag = in_bag | append: it.product.handle | append: '|'
         endfor
+        capture gap_pairs
+          render 'pl-pairs', seeds: in_bag, skip: ''
+        endcapture
+        assign pair_key = '|' | append: gap_pairs
+        assign bag_key = '|' | append: in_bag
         assign pool = collections['shop-all'].products | sort: 'price'
-        assign picks = ''
-        assign n_picks = 0
+        assign near = ''
+        assign paired = ''
+        assign other = ''
+        assign far = ''
+        assign low = ''
+        assign low_price = 0
         for pr in pool
-          if n_picks >= 3
-            break
-          endif
-          assign pid = ',' | append: pr.id | append: ','
-          if pr.available == false or in_bag contains pid or pr.price == 0 or pr.handle contains 'gift'
+          assign pid = '|' | append: pr.handle | append: '|'
+          assign pv_price = pr.selected_or_first_available_variant.price
+          if pr.available == false or bag_key contains pid or pv_price == 0 or pr.handle contains 'gift' or pr.handle == 'build-your-own-mix'
             continue
           endif
-          if pr.price >= remaining_fils
-            assign picks = picks | append: pr.handle | append: '|'
-            assign n_picks = n_picks | plus: 1
+          if pv_price >= remaining_fils
+            if low_price == 0 or pv_price < low_price
+              assign low = pr.handle
+              assign low_price = pv_price
+            endif
+            if pair_key contains pid
+              assign near = near | append: pr.handle | append: '|'
+            else
+              assign other = other | append: pr.handle | append: '|'
+            endif
+          elsif pair_key contains pid
+            assign paired = paired | append: pr.handle | append: '|'
+          else
+            assign far = pr.handle | append: '|' | append: far
           endif
         endfor
-        if n_picks == 0
-          assign rev = pool | reverse
-          for pr in rev
-            if n_picks >= 3
-              break
-            endif
-            assign pid = ',' | append: pr.id | append: ','
-            if pr.available == false or in_bag contains pid or pr.price == 0 or pr.handle contains 'gift'
-              continue
-            endif
-            assign picks = picks | append: pr.handle | append: '|'
-            assign n_picks = n_picks | plus: 1
-          endfor
+        assign picks = near | append: other
+        if low != ''
+          assign picks = low | append: '|' | append: picks
+        else
+          assign picks = paired | append: far
         endif
-        assign pick_handles = picks | split: '|'
+        assign pick_all = picks | split: '|' | uniq
+        assign n_picks = pick_all.size | at_most: 3
+        assign pick_handles = pick_all | slice: 0, 3
       -%}
       {%- if n_picks > 0 -%}
         <details class="pl-gap" data-pl-gap>
@@ -305,7 +319,30 @@
         {%- render 'pl-mix-nudge' -%}
         <cart-page-recommendations class="pl-cartpage__recs" data-id="{{ first_product_id }}" data-url="{{ routes.product_recommendations_url }}">
           <h2 class="pl-h pl-h--4" data-recommendations-title>You might also like</h2>
-          <div class="pl-grid pl-grid--2" data-cart-page-recommendations data-limit="4"></div>
+          {%- comment -%} What goes with the bag; without pairings in the theme settings, Shopify's picks (assets/pl-cart.js). {%- endcomment -%}
+          {%- liquid
+            assign rec_bag = ''
+            for it in cart.items
+              assign rec_bag = rec_bag | append: it.product.handle | append: '|'
+            endfor
+            if settings.pl_pairs != blank
+              capture rec_pairs
+                render 'pl-pairs', seeds: rec_bag, skip: ''
+              endcapture
+            endif
+            assign rec_list = rec_pairs | strip | split: '|'
+            assign rec_n = 0
+          -%}
+          {%- capture rec_tiles -%}
+            {%- for h in rec_list -%}
+              {%- if rec_n >= 4 -%}{%- break -%}{%- endif -%}
+              {%- assign rp = all_products[h] -%}
+              {%- if rp == blank or rp.available == false -%}{%- continue -%}{%- endif -%}
+              {%- assign rec_n = rec_n | plus: 1 -%}
+              {%- render 'pl-tile', product: rp, sizes: '(min-width: 1024px) 240px, 46vw' -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          <div class="pl-grid pl-grid--2" data-cart-page-recommendations data-limit="4"{% if rec_n > 0 %} data-pairs{% endif %}>{% if rec_n > 0 %}{{ rec_tiles }}{% endif %}</div>
         </cart-page-recommendations>
       </div>
       <aside class="pl-cartpage__side">

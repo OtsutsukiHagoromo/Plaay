@@ -1,6 +1,7 @@
 {%- comment -%}
-  Drawer upsell row. assets/pl-cart.js (loadRecs) fetches sections/cart-recommendations.liquid
-  (which renders the cart-recommendations-item cards) into [data-recommendations] when the
+  Drawer upsell row. Shows products that go with what is in the bag (snippets/pl-pairs), never one
+  that is already in it. Without pairings in the theme settings, assets/pl-cart.js (loadRecs) fetches
+  Shopify's picks through sections/cart-recommendations.liquid into [data-recommendations] when the
   drawer opens, and refills it from its cache after every render; assets/pl-cart.css restyles those cards into a single row and
   assets/pl-cart.js adds the ladder line ("Takes you to 10% off + a Mystery Gift") per card from the
   data attributes below. Only rendered when the cart has items (the module needs a product id).
@@ -13,7 +14,29 @@
     if reached >= 3 or next_label == blank
       assign all_done = true
     endif
+    assign bag = ''
+    for it in cart.items
+      assign bag = bag | append: it.product.handle | append: '|'
+    endfor
+    if settings.pl_pairs != blank
+      capture pairs
+        render 'pl-pairs', seeds: bag, skip: ''
+      endcapture
+    endif
+    assign pair_list = pairs | strip | split: '|'
+    assign shown = 0
+    assign reaches = false
   -%}
+  {%- capture cards -%}
+    {%- for h in pair_list -%}
+      {%- if shown >= 2 -%}{%- break -%}{%- endif -%}
+      {%- assign p = all_products[h] -%}
+      {%- if p == blank or p.available == false -%}{%- continue -%}{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}
+      {%- if p.handle != 'build-your-own-mix' and p.selected_or_first_available_variant.price >= remaining_fils -%}{%- assign reaches = true -%}{%- endif -%}
+      {%- render 'cart-recommendations-item', product: p -%}
+    {%- endfor -%}
+  {%- endcapture -%}
   <cart-recommendations
     data-backup-product="{{ settings.backup_recommendations_product.id }}"
     data-url="{{ routes.product_recommendations_url }}"
@@ -24,8 +47,8 @@
       data-remaining="{{ remaining_fils | default: 0 }}"
       data-next-label="{{ next_label | escape }}"
       data-all-done="{% if all_done %}true{% else %}false{% endif %}">
-      <p class="pl-upsell__h">{% if all_done %}You might also like{% else %}Add one more, unlock <b>{{ next_label }}</b>{% endif %}</p>
-      <div class="pl-upsell__track" data-recommendations></div>
+      <p class="pl-upsell__h">{% if all_done %}You might also like{% elsif shown > 0 and reaches == false %}Goes well with your bag{% else %}Add one more, unlock <b>{{ next_label }}</b>{% endif %}</p>
+      <div class="pl-upsell__track" data-recommendations{% if shown > 0 %} data-pairs{% endif %}>{% if shown > 0 %}{{ cards }}{% endif %}</div>
     </div>
   </cart-recommendations>
 {%- endif -%}

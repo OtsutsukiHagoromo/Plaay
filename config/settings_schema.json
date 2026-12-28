@@ -292,6 +292,12 @@
         "content": "You might also like"
       },
       {
+        "type": "textarea",
+        "id": "pl_pairs",
+        "label": "Product pairings",
+        "info": "What to suggest with each product, in the bag and on its page. One product per line, as product-handle: suggestion, suggestion. A handle is the last part of the product's web address. The line starting with * is used when a product has no line. Leave empty to use Shopify's own suggestions."
+      },
+      {
         "type": "range",
         "id": "product_recommendations_limit",
         "label": "Product recommendations limit",

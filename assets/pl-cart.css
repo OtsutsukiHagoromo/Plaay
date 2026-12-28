@@ -186,7 +186,7 @@ cart-drawer.loading .pl-drawer__loading { opacity: 1; visibility: visible; trans
 .pl .plaay-upsell-card__compare { font-size: var(--pl-t2); color: var(--pl-mute); text-decoration: line-through; }
 .pl .pl-upsell__line { font-size: var(--pl-t2); color: var(--pl-mute); }
 .pl .pl-upsell__line::before { content: "·"; margin-right: 6px; }
-.pl .plaay-upsell-card quick-add { grid-column: 2; grid-row: 1 / span 2; }
+.pl .plaay-upsell-card quick-add, .pl .plaay-upsell-card a.plaay-upsell-card__btn { grid-column: 2; grid-row: 1 / span 2; }
 .pl .plaay-upsell-card__btn {
   display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 0; height: 36px; padding: 0 16px;
   border: 0; border-radius: 999px; background: var(--pl-yellow); color: var(--pl-navy);

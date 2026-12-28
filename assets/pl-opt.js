@@ -216,8 +216,26 @@
         if (!out || !p || !n) return;
         var eff = isSub() ? Math.floor(p * (100 - pct) / 100) : (sp ? Math.floor(p * (100 - sp) / 100) : p);
         out.textContent = aed(Math.round(eff / n)) + ' / truffle';
+        r.setAttribute('data-each', eff / n);
       });
+      /* "10 × 60g is 7% less per truffle": only while a smaller, dearer pack is chosen. */
+      var up = form.querySelector('[data-plo-upsize]');
+      if (up) {
+        var cur = form.querySelector('[data-plo-size]:checked');
+        var best = form.querySelector('[data-plo-size][value="' + up.getAttribute('data-plo-upsize') + '"]');
+        var off = cur && best && !best.disabled ? Math.round(100 - 100 * Number(best.getAttribute('data-each')) / Number(cur.getAttribute('data-each'))) : 0;
+        if (off >= 5) up.querySelector('[data-plo-up-off]').textContent = off + '%';
+        up.hidden = !(off >= 5);
+      }
     }
+    form.addEventListener('click', function (e) {
+      var up = e.target.closest('[data-plo-upsize]');
+      var r = up && form.querySelector('[data-plo-size][value="' + up.getAttribute('data-plo-upsize') + '"]');
+      if (!r || r.disabled) return;
+      r.checked = true;
+      r.dispatchEvent(new Event('change', { bubbles: true }));
+      r.focus({ preventScroll: true });
+    });
     form.addEventListener('change', function (e) {
       if (e.target.matches('[data-plo-size]')) {
         variantInput.value = e.target.value;

@@ -69,6 +69,8 @@
 
       qa('[data-cart-recommendation-item]', wrap).forEach(function (card) {
         var btn = q('.plaay-upsell-card__btn', card);
+        var mix = btn && btn.tagName === 'A';   /* Build Your Own Mix: a link to its page */
+        if (mix) return;
         if (btn && btn.textContent.trim() !== 'Add') btn.textContent = 'Add';
 
         if (allDone || !label || q('.pl-upsell__line', card)) return;
@@ -430,7 +432,8 @@
   });
 
   /* ---------- "You might also like" rows ----------
-     Bag: <cart-recommendations data-id data-url data-backup-product> with a [data-recommendations]
+     A slot marked data-pairs already holds what goes with the bag (snippets/pl-pairs): nothing to fetch.
+     Otherwise: Bag: <cart-recommendations data-id data-url data-backup-product> with a [data-recommendations]
      slot; cart page: <cart-page-recommendations> with [data-cart-page-recommendations]. Each slot is
      filled from Shopify's recommendations for the first product in the bag, rendered by
      sections/cart-recommendations.liquid / sections/cart-page-recommendations.liquid. Results are
@@ -439,6 +442,7 @@
   function fillRecs(host, slotSel, section, limit) {
     var slot = host && q(slotSel, host);
     if (!slot) return;
+    if (slot.hasAttribute('data-pairs')) { host.classList.add('active'); decorateUpsell(); return; }
     var id = host.getAttribute('data-id');
     if (!id || id === 'false') id = host.getAttribute('data-backup-product');
     if (!id || slot.getAttribute('data-for') === id) return;

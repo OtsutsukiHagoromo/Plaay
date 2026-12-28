@@ -599,10 +599,10 @@ html { -webkit-tap-highlight-color: transparent; }
 /* Press feedback: the only place it is defined. Everything tappable gives by the same amount
    (--pl-press, --pl-press-lg in plaay-ui.css). It uses the scale property, not transform, so it
    never disturbs an element's own positioning; colours fade at the fast speed. */
-body.pl-body :is(.plo-btn, .pl-btn, .plo-add, .pl-plus, .pl-iconbtn, .plo-tab, .plo-chip, .plo-size, .plo-heart, .plo-gal__nav, .plo-why2__link, .plo-c3__cta, .plo-c3__add, .plo-tabsel button, .plo-sub__chips button, .pl-tabbar__tab, .pl-search__chip, .pl-stepper button, .plo-step button, .pl-instep__b, .pl-gap__add, .pl-drawer__checkout) {
+body.pl-body :is(.plo-btn, .pl-btn, .plo-add, .pl-plus, .pl-iconbtn, .plo-tab, .plo-chip, .plo-size, .plo-heart, .plo-gal__nav, .plo-why2__link, .plo-c3__cta, .plo-c3__add, .plo-tabsel button, .plo-sub__chips button, .pl-tabbar__tab, .pl-search__chip, .pl-stepper button, .plo-step button, .pl-instep__b, .pl-gap__add, .plaay-upsell-card__btn, .plo-upsize, .pl-drawer__checkout) {
   transition: scale var(--pl-dur-1) ease, transform var(--pl-dur-1) var(--pl-ease-out), background-color var(--pl-dur-1) ease, color var(--pl-dur-1) ease, border-color var(--pl-dur-1) ease, box-shadow var(--pl-dur-1) ease, opacity var(--pl-dur-1) ease;
 }
-body.pl-body :is(.plo-btn, .pl-btn, .plo-add, .pl-plus, .pl-iconbtn, .plo-tab, .plo-chip, .plo-size, .plo-heart, .plo-gal__nav, .plo-why2__link, .plo-c3__cta, .plo-c3__add, .plo-tabsel button, .plo-sub__chips button, .pl-tabbar__tab, .pl-search__chip, .pl-stepper button, .plo-step button, .pl-instep__b, .pl-gap__add, .pl-drawer__checkout):active { scale: var(--pl-press); }
+body.pl-body :is(.plo-btn, .pl-btn, .plo-add, .pl-plus, .pl-iconbtn, .plo-tab, .plo-chip, .plo-size, .plo-heart, .plo-gal__nav, .plo-why2__link, .plo-c3__cta, .plo-c3__add, .plo-tabsel button, .plo-sub__chips button, .pl-tabbar__tab, .pl-search__chip, .pl-stepper button, .plo-step button, .pl-instep__b, .pl-gap__add, .plaay-upsell-card__btn, .plo-upsize, .pl-drawer__checkout):active { scale: var(--pl-press); }
 .plo-card, .plo-cat, .pl-tile { transition: scale var(--pl-dur-1) ease; }
 /* Not when a button inside the card is the thing being pressed. */
 :is(.plo-card, .plo-cat, .pl-tile):active:not(:has(button:active)) { scale: var(--pl-press-lg); }

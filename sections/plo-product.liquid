@@ -404,6 +404,8 @@
               endif
               assign best_per = 0
               assign best_id = 0
+              assign best_label = ''
+              assign sel_per = 0
               if per_unit
                 for variant in product.variants
                   assign tt = variant.title | downcase | remove: ' ' | split: 'x'
@@ -412,9 +414,13 @@
                   assign pcs = n | times: g | divided_by: s.piece_g
                   if pcs > 0 and variant.available
                     assign per = variant.price | divided_by: pcs
+                    if variant.id == v.id
+                      assign sel_per = per
+                    endif
                     if best_per == 0 or per < best_per
                       assign best_per = per
                       assign best_id = variant.id
+                      assign best_label = n | append: ' × ' | append: g | append: 'g'
                     endif
                   endif
                 endfor
@@ -466,6 +472,19 @@
                 </label>
               {%- endfor -%}
             </div>
+            {%- if per_unit -%}
+              {%- comment -%} Bigger pack, better price each. Shown when it saves 5% or more; pl-opt.js keeps it in step. {%- endcomment -%}
+              {%- liquid
+                assign up_off = 0
+                if sel_per > 0 and best_per > 0
+                  assign up_off = best_per | times: 100 | divided_by: sel_per
+                  assign up_off = 100 | minus: up_off
+                endif
+              -%}
+              <button type="button" class="plo-upsize" data-plo-upsize="{{ best_id }}"{% if up_off < 5 %} hidden{% endif %}>
+                <span><b>{{ best_label }}</b> is <b data-plo-up-off>{{ up_off }}%</b> less per truffle</span><em>Switch</em>
+              </button>
+            {%- endif -%}
           </div>
         {%- endif -%}
 
@@ -543,6 +562,7 @@
         {%- if v.available and settings.cart_tier_ship > 0 -%}{%- render 'plo-offer-ladder', price: cta_price, plx: plx_on -%}
         {%- elsif s.trust != blank -%}<p class="plo-buy__trust">{{ s.trust }}</p>{%- endif -%}
       {%- endform -%}
+      {%- if v.available and settings.pl_pairs != blank -%}{%- render 'plo-goes-with', product: product -%}{%- endif -%}
       {%- liquid
         capture d_ingredients
           render 'pl-mf-text', mf: product.metafields.arena.exact_ingredients

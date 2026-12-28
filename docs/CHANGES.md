@@ -54,3 +54,10 @@ Everything that moves uses the same few values, set in `assets/plaay-ui.css.liqu
 - Move things with `transform`, `scale` or `opacity`, not `width`, `height` or `top`, so scrolling stays smooth.
 - **Panels** (menu, search, account, bag) open at `--pl-dur-3` and close at `--pl-dur-2`, backdrop included.
   Swipe to close is `swipeToClose()` in `assets/pl-app.js`: bag right, menu left, account down.
+
+## Product pairings (what we suggest with what)
+
+Theme editor → Theme settings → Bag & delivery → **Product pairings**. One product per line:
+`product-handle: suggestion, suggestion`. The line starting with `*` is for products without a line.
+Used in the bag, on the cart page and under "Add to bag" (`snippets/pl-pairs.liquid`). Suggestions
+already in the bag or sold out are skipped. The first list comes from six months of orders (Dec 2026).

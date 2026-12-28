@@ -1,3 +1,7 @@
+{%- liquid
+  # The price shown is the price of the pack the button adds.
+  assign rv = product.selected_or_first_available_variant
+-%}
 <div
   class="plaay-upsell-card flex-shrink-0"
   data-cart-recommendation-item
@@ -12,16 +16,16 @@
     </a>
 
     <div class="plaay-upsell-card__price-row">
-      {% if product.compare_at_price > product.price %}
-        <span class="plaay-upsell-card__compare font-walsheim-bold">{%- render 'plaay-aed', fils: product.compare_at_price -%}</span>
+      {% if rv.compare_at_price > rv.price %}
+        <span class="plaay-upsell-card__compare font-walsheim-bold">{%- render 'plaay-aed', fils: rv.compare_at_price -%}</span>
       {% endif %}
-      <span class="plaay-upsell-card__price font-walsheim-bold text-dark-blue">{%- render 'plaay-aed', fils: product.price -%}</span>
+      <span class="plaay-upsell-card__price font-walsheim-bold text-dark-blue">{%- render 'plaay-aed', fils: rv.price -%}</span>
     </div>
 
     {%- if product.handle == 'build-your-own-mix' or product.template_suffix contains 'byob' -%}
-      <a href="{{ product.url }}" class="plaay-upsell-card__btn font-walsheim-bold text-dark-blue text-xs uppercase w-full" style="display:block;text-align:center">Build your box</a>
+      <a href="{{ product.url }}" class="plaay-upsell-card__btn font-walsheim-bold text-dark-blue text-xs uppercase w-full">Build</a>
     {%- else -%}
-        <quick-add data-id="{{ product.first_available_variant.id }}">
+        <quick-add data-id="{{ rv.id }}">
       <input type="hidden" name="quantity" value="1">
       <button
         type="button"
