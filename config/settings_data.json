@@ -114,7 +114,7 @@
         "settings": {}
       }
     },
-    "sale_kit_enabled": true,
+    "sale_kit_enabled": false,
     "sale_name": "Christmas Sale",
     "sale_starts": "2026-12-15T20:00:00Z",
     "sale_ends": "2026-12-28T00:00:00+04:00",
