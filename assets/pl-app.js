@@ -107,46 +107,82 @@
     renamed = [];
   });
 
-  /* ---------- bag drawer: swipe right to close (phones) ----------
-     The bag slides in from the right; a sideways drag to the right follows the finger and
-     closes it past a quarter of the width (or on a quick flick). Vertical scrolling and
-     sideways scrollers inside the bag (product picks) are left alone. */
-  (function () {
-    var drawer = doc.querySelector('cart-drawer');
-    if (!drawer || !touch) return;
-    var panel = drawer.querySelector('.pl-drawer');
-    var x0 = 0, y0 = 0, dx = 0, t0 = 0, state = null;
-    function sideScroller(el) {
-      for (; el && el !== drawer; el = el.parentElement) if (el.scrollWidth > el.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+  /* ---------- panels: swipe to close (phones) ----------
+     The bag closes to the right, the menu to the left, the account sheet downwards. The panel
+     follows the finger with its backdrop, and closes past a quarter of its size or on a quick
+     flick; otherwise it settles back. Scrolling inside a panel and sideways rows are left alone.
+       o.host    element that hears the touch      o.panel    element that moves
+       o.axis    'x' or 'y'                        o.sign     1 right / down, -1 left
+       o.isOpen, o.close, o.backdrop               functions */
+  function swipeToClose(o) {
+    if (!o.host || !o.panel || !touch) return;
+    var a0 = 0, b0 = 0, move = 0, state = null, back = null;
+    var trail = []; /* last few [time, distance] points: the speed at release, not the average */
+    var slop = o.axis === 'y' ? 4 : 8;
+    function along(t) { return o.axis === 'x' ? t.clientX : t.clientY; }
+    function across(t) { return o.axis === 'x' ? t.clientY : t.clientX; }
+    /* A sideways row under the finger, or (sheets that close downwards) content scrolled down. */
+    function scrolls(el) {
+      for (; el && el !== o.host.parentElement; el = el.parentElement) {
+        if (o.axis === 'y') { if (el.scrollTop > 0) return true; }
+        else if (el !== o.panel && el.scrollWidth > el.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+      }
       return false;
     }
-    drawer.addEventListener('touchstart', function (e) {
+    o.host.addEventListener('touchstart', function (e) {
+      if (state === 'drag') { end(true, 0); return; }
       state = null;
-      if (!drawer.classList.contains('active') || window.innerWidth >= 1024 || e.touches.length !== 1 || sideScroller(e.target)) return;
-      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; t0 = Date.now(); state = 'maybe';
+      if (!o.isOpen() || window.innerWidth >= 1024 || e.touches.length !== 1 || scrolls(e.target)) return;
+      a0 = along(e.touches[0]); b0 = across(e.touches[0]); move = 0; trail = [[e.timeStamp, 0]]; state = 'maybe';
     }, { passive: true });
-    drawer.addEventListener('touchmove', function (e) {
+    o.host.addEventListener('touchmove', function (e) {
       if (!state) return;
-      dx = e.touches[0].clientX - x0;
-      var dy = e.touches[0].clientY - y0;
+      move = (along(e.touches[0]) - a0) * o.sign;
+      var side = Math.abs(across(e.touches[0]) - b0);
+      trail.push([e.timeStamp, move]);
+      while (trail.length > 2 && e.timeStamp - trail[0][0] > 100) trail.shift();
       if (state === 'maybe') {
-        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-        if (dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.3) { state = 'drag'; panel.style.transition = 'none'; }
-        else { state = null; return; }
+        if (Math.abs(move) < slop && side < slop) return;
+        if (move <= 0 || move <= side * 1.3) { state = null; return; }
+        state = 'drag';
+        o.panel.style.transition = 'none';
+        back = o.backdrop && o.backdrop();
+        if (back) back.style.transition = 'none';
       }
       if (e.cancelable) e.preventDefault();
-      panel.style.transform = 'translateX(' + Math.max(0, dx) + 'px)';
+      var d = Math.max(0, move);
+      o.panel.style.transform = 'translate' + o.axis.toUpperCase() + '(' + d * o.sign + 'px)';
+      if (back) back.style.opacity = String(1 - Math.min(1, d / size()));
     }, { passive: false });
-    function end() {
+    function size() { return (o.axis === 'x' ? o.panel.offsetWidth : o.panel.offsetHeight) || 1; }
+    function end(cancelled, now) {
       if (state !== 'drag') { state = null; return; }
       state = null;
-      panel.style.transition = '';
-      panel.style.transform = '';
-      var fast = dx / Math.max(1, Date.now() - t0) > .6;
-      if (dx > panel.offsetWidth * .25 || (fast && dx > 40)) { if (window.plCart) window.plCart.closeDrawer(); }
+      o.panel.style.transition = ''; o.panel.style.transform = '';
+      if (back) { back.style.transition = ''; back.style.opacity = ''; back = null; }
+      var fast = move > 30 && now - trail[trail.length - 1][0] < 80 && (move - trail[0][1]) / Math.max(1, now - trail[0][0]) > .4;
+      if (!cancelled && (move > size() * .25 || fast)) o.close();
     }
-    drawer.addEventListener('touchend', end);
-    drawer.addEventListener('touchcancel', end);
+    o.host.addEventListener('touchend', function (e) { end(false, e.timeStamp); });
+    o.host.addEventListener('touchcancel', function () { end(true, 0); });
+  }
+  (function () {
+    var bag = doc.querySelector('cart-drawer');
+    swipeToClose({
+      host: bag, panel: bag && bag.querySelector('.pl-drawer'), axis: 'x', sign: 1,
+      isOpen: function () { return bag.classList.contains('active'); },
+      close: function () { if (window.plCart) window.plCart.closeDrawer(); },
+      backdrop: function () { return doc.querySelector('site-drawers [data-overlay]'); }
+    });
+    [['menu', 'x', -1], ['account', 'y', 1]].forEach(function (p) {
+      var el = doc.querySelector('[data-pl-sheet="' + p[0] + '"]');
+      swipeToClose({
+        host: el, panel: el, axis: p[1], sign: p[2],
+        isOpen: function () { return el.classList.contains('is-open'); },
+        close: function () { if (window.plCloseSheets) window.plCloseSheets(); },
+        backdrop: function () { return doc.querySelector('[data-pl-overlay]'); }
+      });
+    });
   })();
 
   /* ---------- invite to save the app ----------

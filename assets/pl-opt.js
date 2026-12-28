@@ -392,31 +392,10 @@
   /* Fly-to-bag: a small copy of the product photo arcs from where it was added to the bag
      icon (the drawer then slides in). Purely decorative; skipped for reduced motion or when
      there is no photo / bag icon on screen. Resolves when the flight lands. */
+  /* The flight itself lives in assets/pl-cart.js. */
   function flyToBag(from) {
-    var img = from && from.querySelector && from.querySelector('img');
-    var bag = document.querySelector('.pl-header .header__icon--cart');
-    if (!img || !bag || !img.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return Promise.resolve();
-    var a = img.getBoundingClientRect(), b = bag.getBoundingClientRect();
-    if (!a.width || !b.width || a.bottom < 0 || a.top > window.innerHeight) return Promise.resolve();
-    var size = Math.min(a.width, a.height, 120);
-    var ghost = document.createElement('img');
-    ghost.src = img.currentSrc || img.src;
-    ghost.alt = '';
-    ghost.className = 'plo-fly';
-    ghost.style.cssText = 'left:' + (a.left + a.width / 2 - size / 2) + 'px;top:' + (a.top + a.height / 2 - size / 2) + 'px;width:' + size + 'px;height:' + size + 'px';
-    document.body.appendChild(ghost);
-    var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
-    var anim = ghost.animate([
-      { transform: 'translate(0,0) scale(1)', opacity: 1 },
-      { transform: 'translate(' + dx * .45 + 'px,' + (dy * .45 - 60) + 'px) scale(.6)', opacity: 1, offset: .5 },
-      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.12)', opacity: .4 }
-    ], { duration: 520, easing: 'cubic-bezier(.5,0,.6,1)' });
-    return anim.finished.then(function () {
-      ghost.remove();
-      if (bag.animate) bag.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' });
-    }, function () { ghost.remove(); });
+    return window.plCart && window.plCart.fly ? window.plCart.fly(from) : Promise.resolve();
   }
-  window.ploFlyToBag = flyToBag;
 
   /* Card "+": one unit of the card's variant, on a selling plan when the card carries one
      (subscribe page). */
@@ -563,7 +542,9 @@
       t.classList.toggle('is-on', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       var pan = document.getElementById(t.getAttribute('aria-controls'));
-      if (pan) pan.hidden = !on;
+      if (!pan) return;
+      pan.classList.toggle('is-in', on && pan.hidden);
+      pan.hidden = !on;
     });
     tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });

@@ -800,6 +800,8 @@ body .pl .plo-sticky .plo-btn { padding: 0 14px; font-size: 13px; }
 .plo-hero__usps li { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 900; line-height: 1.2; color: var(--ink); }
 .plo-hero__card { width: 128px; aspect-ratio: 1; border-radius: 20px; overflow: hidden; border: 4px solid #fff; box-shadow: 0 4px 0 var(--pl-navy), 0 12px 24px -12px rgba(8, 29, 72, .5); transform: rotate(4deg); margin: 4px 2px 0 0; animation: plo-card-in var(--pl-dur-3) var(--pl-ease-out) both; }
 .plo-hero__usps li { animation: plo-usp-in var(--pl-dur-3) var(--pl-ease-out) both; animation-delay: calc(.15s + var(--i, 1) * 60ms); }
+/* Product details: the chosen tab's text fades in, like the home page tabs. */
+.plo-pan.is-in { animation: plo-usp-in var(--pl-dur-2) var(--pl-ease-out) both; }
 @keyframes plo-usp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .plo-hero--all .plo-hero__copy { grid-column: 1 / -1; }
 @media (min-width: 768px) {

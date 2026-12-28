@@ -19,12 +19,12 @@ cart-drawer .pl-drawer {
   width: 100vw; max-width: 100%;
   z-index: 17500; /* above the legacy [data-overlay] at 15000 */
   transform: translateX(100%); opacity: 0; visibility: hidden;
-  transition: transform var(--pl-dur-2) var(--pl-ease-out), opacity var(--pl-dur-2) ease, visibility var(--pl-dur-1) linear .3s;
+  transition: transform var(--pl-dur-2) var(--pl-ease-out), opacity var(--pl-dur-2) ease, visibility 0s linear var(--pl-dur-2);
   outline: 0;
 }
 cart-drawer.active .pl-drawer {
   transform: translateX(0); opacity: 1; visibility: visible;
-  transition: transform var(--pl-dur-2) var(--pl-ease-out), opacity var(--pl-dur-1) ease, visibility var(--pl-dur-1);
+  transition: transform var(--pl-dur-3) var(--pl-ease-out), opacity var(--pl-dur-2) ease;
 }
 @media (min-width: 1024px) {
 cart-drawer .pl-drawer { width: 440px; }
@@ -33,7 +33,8 @@ cart-drawer .pl-drawer { width: 440px; }
 cart-drawer .pl-drawer { transition: none; }
 }
 body.overflow-hidden { overflow: hidden; }
-site-drawers [data-overlay].active { opacity: 1; visibility: visible; }
+site-drawers [data-overlay] { transition: opacity var(--pl-dur-2) ease, visibility 0s linear var(--pl-dur-2); }
+site-drawers [data-overlay].active { opacity: 1; visibility: visible; transition: opacity var(--pl-dur-3) ease; }
 .pl .hidden { display: none; }
 
 .pl-drawer__panel {

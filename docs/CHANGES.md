@@ -52,3 +52,5 @@ Everything that moves uses the same few values, set in `assets/plaay-ui.css.liqu
 - **Press feedback** lives in one block in `assets/pl-shell.css`. Add a new button's class to that list; don't write a separate `:active` scale.
 - **Scroll reveal** is `initReveal()` in `assets/pl-opt.js`. Add a selector there; don't build another one.
 - Move things with `transform`, `scale` or `opacity`, not `width`, `height` or `top`, so scrolling stays smooth.
+- **Panels** (menu, search, account, bag) open at `--pl-dur-3` and close at `--pl-dur-2`, backdrop included.
+  Swipe to close is `swipeToClose()` in `assets/pl-app.js`: bag right, menu left, account down.
