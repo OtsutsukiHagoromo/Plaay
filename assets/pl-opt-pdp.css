@@ -105,7 +105,7 @@
 .plo-step input { width: 26px; border: 0; background: none; text-align: center; font-family: var(--pl-font); font-size: 16px; font-weight: 700; color: var(--pl-navy); -moz-appearance: textfield; padding: 0; }
 .plo-step input::-webkit-outer-spin-button, .plo-step input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .plo-buy__trust { margin: 0; text-align: center; font-size: 12px; color: var(--pl-mute); }
-.plo-sticky { position: fixed; left: 0; right: 0; bottom: calc(var(--pl-tabbar-h) + env(safe-area-inset-bottom)); translate: 0 calc(var(--pl-tabbar-h) - var(--pl-tab-offset, var(--pl-tabbar-h))); z-index: 30; display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; padding: 10px var(--o-side); background: #fff; border-top: 1px solid var(--pl-line); transform: translateY(120%); transition: transform var(--pl-dur-2) ease, translate var(--pl-dur-3) var(--pl-ease-out); }
+.plo-sticky { position: fixed; left: 0; right: 0; bottom: calc(var(--pl-tabbar-h) + env(safe-area-inset-bottom)); translate: 0 calc(var(--pl-tabbar-h) - var(--pl-tab-offset, var(--pl-tabbar-h))); z-index: 30; display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; padding: 10px var(--o-side); background: #fff; border-top: 1px solid var(--pl-line); transform: translateY(120%); transition: transform var(--pl-dur-2) var(--pl-ease-out), translate var(--pl-dur-3) var(--pl-ease-out); }
 .plo-sticky.is-on { transform: none; }
 .plo-sticky__pic { width: 48px; height: 48px; border-radius: 8px; border: 1px solid var(--pl-line); display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; }
 .plo-sticky__pic img { width: 84%; height: 84%; object-fit: contain; }
@@ -246,7 +246,7 @@
 .plo-tabs { gap: 4px 24px; padding: 2px 22px 0; }
 }
 .plo-gal--photos .plo-gal__thumbs { position: relative; scroll-behavior: smooth; padding-top: 2px; padding-bottom: 2px; }
-.plo-gal--photos .plo-gal__th { opacity: .55; transition: opacity var(--pl-dur-2) ease, transform var(--pl-dur-2) ease, box-shadow var(--pl-dur-2) ease; }
+.plo-gal--photos .plo-gal__th { opacity: .55; transition: opacity var(--pl-dur-2) ease, transform var(--pl-dur-2) var(--pl-ease-out), box-shadow var(--pl-dur-2) ease; }
 .plo-gal--photos .plo-gal__th.is-on { opacity: 1; transform: translateY(-1px); }
 .plo-gal--photos .plo-gal__th:hover { opacity: 1; }
 .plo-sizes--units { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 8px; }
@@ -288,14 +288,14 @@
 .plo-offer { margin: 4px 2px 0; }
 .plo-offer__top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 10px; font-size: 13px; line-height: 1.3; }
 .plo-offer__ship { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--pl-navy); }
-.plo-offer__ship svg { flex: 0 0 auto; color: var(--pl-navy); transition: transform var(--pl-dur-3) ease; }
+.plo-offer__ship svg { flex: 0 0 auto; color: var(--pl-navy); transition: transform var(--pl-dur-3) var(--pl-ease-out); }
 .plo-offer.is-free .plo-offer__ship svg { color: var(--pl-ok); }
 .plo-offer__next { padding: 4px 10px; border-radius: 999px; background: var(--pl-cream, #FFF4D6); box-shadow: inset 0 0 0 1.5px rgba(255, 182, 0, .55); color: var(--pl-navy); font-size: 12px; font-weight: 900; white-space: nowrap; transform: rotate(-1.5deg); }
 .plo-offer.is-top .plo-offer__next { background: var(--pl-ok-bg); color: var(--pl-ok-ink); transform: none; }
 .plo-offer__bar { position: relative; height: 6px; margin: 0 6px 36px; border-radius: 999px; background: rgba(8, 29, 72, .1); }
-.plo-offer__fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--pl-yellow), #FF8A00); transition: width .5s var(--pl-ease-pop); }
+.plo-offer__fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--pl-yellow), #FF8A00); transition: width var(--pl-dur-3) var(--pl-ease-out); }
 .plo-offer__stop { position: absolute; top: 50%; left: var(--at); transform: translate(-50%, -50%); }
-.plo-offer__stop i { display: flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid rgba(8, 29, 72, .22); color: transparent; transition: background var(--pl-dur-2) ease, border-color var(--pl-dur-2) ease, transform var(--pl-dur-2) ease; }
+.plo-offer__stop i { display: flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid rgba(8, 29, 72, .22); color: transparent; transition: background var(--pl-dur-2) ease, border-color var(--pl-dur-2) ease, transform var(--pl-dur-2) var(--pl-ease-out); }
 .plo-offer__stop.is-on i { background: var(--pl-navy); border-color: var(--pl-navy); color: var(--pl-yellow); }
 .plo-offer__stop small { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 700; line-height: 1.25; color: var(--pl-mute); white-space: nowrap; }
 .plo-offer__stop small b { font-size: 12px; font-weight: 900; }
@@ -322,7 +322,7 @@
 
 /* Gallery arrows (sections/plo-product .plo-gal__nav): round white buttons over the main image. */
 .plo-gal__main { position: relative; }
-.plo-gal__nav { position: absolute; top: 50%; z-index: 3; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-top: -18px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--pl-navy); box-shadow: 0 4px 14px rgba(8, 29, 72, .18); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.plo-gal__nav { position: absolute; top: 50%; z-index: 3; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-top: -18px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--pl-navy); box-shadow: 0 4px 14px rgba(8, 29, 72, .18); cursor: pointer; }
 .plo-gal__nav--prev { left: 10px; }
 .plo-gal__nav--next { right: 10px; }
 .plo-gal__nav:hover { transform: scale(1.06); box-shadow: 0 6px 18px rgba(8, 29, 72, .24); }

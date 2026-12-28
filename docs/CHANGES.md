@@ -37,3 +37,18 @@ Each change:
 
 - Open the page on a phone and on desktop.
 - If something broke: `git revert <commit>` and push to `staging-main` (live in a minute).
+
+## Motion rules
+
+Everything that moves uses the same few values, set in `assets/plaay-ui.css.liquid`:
+
+| Use | Value |
+|---|---|
+| Presses, colour changes | `--pl-dur-1` (.15s), `ease` |
+| Small moves (arrows, toasts) | `--pl-dur-2` (.25s), `--pl-ease-out` |
+| Panels, photos, scroll reveal | `--pl-dur-3` (.4s), `--pl-ease-out` |
+| Celebrations only (bag count, rewards, gift) | `--pl-ease-pop` |
+
+- **Press feedback** lives in one block in `assets/pl-shell.css`. Add a new button's class to that list; don't write a separate `:active` scale.
+- **Scroll reveal** is `initReveal()` in `assets/pl-opt.js`. Add a selector there; don't build another one.
+- Move things with `transform`, `scale` or `opacity`, not `width`, `height` or `top`, so scrolling stays smooth.

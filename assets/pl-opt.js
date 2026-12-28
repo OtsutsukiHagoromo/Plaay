@@ -754,17 +754,28 @@
     var sel = '.plo-head, .plo-px__head, .plo-card, .plo-cat, .plo-perk, .plo-why2__usp, .plo-prev__card, .plo-vid, .plo-range, .plo-pfaq__i';
     var els = document.querySelectorAll(sel);
     var vh = window.innerHeight;
+    /* Scroll speed (px per ms). On a fast fling items are simply there: no fade to wait for. */
+    var lastY = window.scrollY, lastT = performance.now(), speed = 0;
+    window.addEventListener('scroll', function () {
+      var t = performance.now(), y = window.scrollY;
+      if (t > lastT) speed = Math.abs(y - lastY) / (t - lastT);
+      lastY = y; lastT = t;
+    }, { passive: true });
     var io = new IntersectionObserver(function (es) {
       var n = 0;
+      var fling = speed > 1.5 && performance.now() - lastT < 150;
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
-        e.target.style.transitionDelay = Math.min(n++ * 60, 300) + 'ms';
+        if (fling || e.boundingClientRect.top < 0) { e.target.classList.remove('plo-rv'); return; }
+        e.target.style.transitionDelay = Math.min(n++ * 40, 160) + 'ms';
         e.target.classList.add('is-in');
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
+    }, { rootMargin: '0px 0px 4% 0px' });
     Array.prototype.forEach.call(els, function (el) {
-      if (el.getBoundingClientRect().top < vh) return;
+      var r = el.getBoundingClientRect();
+      /* On screen already, or waiting off to the side in a swipe row: never hide it. */
+      if (r.top < vh || r.left >= window.innerWidth) return;
       el.classList.add('plo-rv');
       io.observe(el);
     });
@@ -786,7 +797,9 @@
     Array.prototype.forEach.call(imgs, function (img) {
       if (img.complete || img.getAttribute('loading') !== 'lazy') return;
       img.classList.add('plo-fade');
-      var done = function () { img.classList.add('is-loaded'); };
+      var box = img.closest('.plo-card__img');
+      if (box) box.classList.add('is-imgwait');
+      var done = function () { img.classList.add('is-loaded'); if (box) box.classList.remove('is-imgwait'); };
       img.addEventListener('load', done, { once: true });
       img.addEventListener('error', done, { once: true });
     });

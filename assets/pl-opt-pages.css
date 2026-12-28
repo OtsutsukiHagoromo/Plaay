@@ -6,7 +6,7 @@
 }
 .plo-sub__tag { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: 0 0 2px; padding: 5px 10px; border-radius: 999px; background: var(--ink, var(--pl-navy)); color: var(--tint, var(--pl-yellow)); font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
 .plo-sub__tag svg { stroke: currentColor; }
-.plo-sub__badge { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 96px; height: 96px; border-radius: 50%; background: #fff; color: var(--pl-navy); border: 3px solid var(--pl-navy); box-shadow: 0 4px 0 var(--pl-navy); transform: rotate(-8deg); text-align: center; animation: plo-card-in .7s var(--pl-ease-pop) both; }
+.plo-sub__badge { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 96px; height: 96px; border-radius: 50%; background: #fff; color: var(--pl-navy); border: 3px solid var(--pl-navy); box-shadow: 0 4px 0 var(--pl-navy); transform: rotate(-8deg); text-align: center; animation: plo-card-in var(--pl-dur-3) var(--pl-ease-out) both; }
 .plo-sub__badge b { font-size: 32px; font-weight: 900; line-height: .9; }
 .plo-sub__badge span { max-width: 70px; font-size: 11px; font-weight: 900; line-height: 1.1; text-transform: uppercase; letter-spacing: .04em; }
 .plo-sub__shop { padding-top: 4px; }
@@ -135,7 +135,7 @@ a.plo-cnt__way:hover b { color: var(--pl-purple); }
 .plo-cnt__faq span { display: flex; flex-direction: column; gap: 4px; }
 .plo-cnt__faq b { font-size: 20px; font-weight: 900; letter-spacing: -.01em; }
 .plo-cnt__faq small { font-size: 14px; opacity: .85; }
-.plo-cnt__faq i { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--pl-yellow); color: var(--pl-navy); transition: transform var(--pl-dur-2) ease; }
+.plo-cnt__faq i { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--pl-yellow); color: var(--pl-navy); transition: transform var(--pl-dur-2) var(--pl-ease-out); }
 .plo-cnt__faq:hover { color: #fff; }
 @media (hover: hover) { .plo-cnt__faq:hover i { transform: translateX(4px); } }
 @media (min-width: 768px) {
@@ -229,7 +229,7 @@ a.plo-cnt__way:hover b { color: var(--pl-purple); }
 .plo-terms__more { padding-top: 40px; padding-bottom: var(--o-gap); }
 .plo-terms__links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .plo-terms__links a { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 100%; padding: 18px; border-radius: 20px; background: #F6F1EA; color: var(--pl-navy); font-size: 15px; font-weight: 900; line-height: 1.2; text-decoration: none; }
-.plo-terms__links a svg { flex: 0 0 auto; transition: transform var(--pl-dur-2) ease; }
+.plo-terms__links a svg { flex: 0 0 auto; transition: transform var(--pl-dur-2) var(--pl-ease-out); }
 .plo-terms__links a:hover { background: #FED8B4; }
 @media (hover: hover) { .plo-terms__links a:hover svg { transform: translateX(3px); } }
 @media (min-width: 1024px) {
@@ -261,7 +261,7 @@ a.plo-cnt__way:hover b { color: var(--pl-purple); }
 .plo-rtl__group .plo-shp__h { margin-bottom: 6px; }
 .plo-rtl__lead { margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: var(--pl-mute); }
 .plo-rtl__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.plo-rtl__tile { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; padding: 10px 10px 12px; border: 1px solid rgba(8, 29, 72, .1); border-radius: 16px; background: #fff; color: var(--pl-navy); text-align: center; text-decoration: none; transition: border-color var(--pl-dur-1) ease, transform var(--pl-dur-1) ease; }
+.plo-rtl__tile { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; padding: 10px 10px 12px; border: 1px solid rgba(8, 29, 72, .1); border-radius: 16px; background: #fff; color: var(--pl-navy); text-align: center; text-decoration: none; transition: border-color var(--pl-dur-1) ease, transform var(--pl-dur-1) var(--pl-ease-out); }
 @media (hover: hover) { a.plo-rtl__tile:hover { border-color: var(--pl-navy); transform: translateY(-2px); color: var(--pl-navy); } }
 .plo-rtl__logo { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 3 / 2; padding: 6px; border-radius: 12px; background: #F6F1EA; }
 .plo-rtl__logo img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; mix-blend-mode: multiply; }

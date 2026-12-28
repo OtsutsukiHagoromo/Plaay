@@ -55,7 +55,7 @@ body.pl-skin-b { background: var(--o-ground); }
   height: 54px; padding: 0 26px; border-radius: 999px;
   background: var(--pl-yellow); color: var(--pl-navy);
   font-family: var(--pl-font); font-size: 16px; font-weight: 700; white-space: nowrap;
-  border: 0; cursor: pointer; text-decoration: none; transition: transform var(--pl-dur-1) ease, box-shadow var(--pl-dur-1) ease;
+  border: 0; cursor: pointer; text-decoration: none;
 }
 .plo-btn:hover { color: var(--pl-navy); }
 
@@ -63,7 +63,6 @@ body.pl-skin-b { background: var(--o-ground); }
 .plo-btn--navy { background: var(--pl-navy); color: #fff; }
 .plo-btn--navy:hover { color: #fff; }
 .pl-skin-b .plo-btn { border: 2px solid var(--pl-navy); box-shadow: 0 3px 0 var(--pl-navy); }
-.pl-skin-b .plo-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--pl-navy); }
 .plo-btn[disabled], .plo-btn.is-busy { opacity: .6; pointer-events: none; }
 
 /* ---------- boxes ---------- */
@@ -445,7 +444,7 @@ html.plo-sheet-open { overflow: hidden; }
 
 
 
-.pl-skin-b .plaay-wa-float { bottom: calc(var(--pl-tabbar-h) + 64px); translate: 0 calc(var(--pl-tabbar-h) - var(--pl-tab-offset, var(--pl-tabbar-h))); transition: translate var(--pl-dur-3) var(--pl-ease-out), transform var(--pl-dur-1) ease, box-shadow var(--pl-dur-1) ease; }
+.pl-skin-b .plaay-wa-float { bottom: calc(var(--pl-tabbar-h) + 64px); translate: 0 calc(var(--pl-tabbar-h) - var(--pl-tab-offset, var(--pl-tabbar-h))); transition: translate var(--pl-dur-3) var(--pl-ease-out), transform var(--pl-dur-1) var(--pl-ease-out), box-shadow var(--pl-dur-1) ease; }
 
 /* Section that is a plain gap-separated section in A and a full-bleed colour band in B. */
 
@@ -668,7 +667,7 @@ body .pl .plo-sticky .plo-btn { padding: 0 14px; font-size: 13px; }
 .plo-pfaq__i summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; font-size: 16px; font-weight: 900; line-height: 1.35; cursor: pointer; }
 .plo-pfaq__i summary::-webkit-details-marker { display: none; }
 .plo-pfaq__i summary i { width: 32px; height: 32px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--pl-cream); }
-.plo-pfaq__i summary svg { transition: transform var(--pl-dur-2) ease; }
+.plo-pfaq__i summary svg { transition: transform var(--pl-dur-2) var(--pl-ease-out); }
 .plo-pfaq__i[open] summary svg { transform: rotate(45deg); }
 .plo-pfaq__i summary:hover span { color: var(--pl-purple); }
 .plo-pfaq__a { padding: 0 48px 20px 0; font-size: 15px; line-height: 1.55; color: var(--pl-mute); }
@@ -685,15 +684,14 @@ body .pl .plo-sticky .plo-btn { padding: 0 14px; font-size: 13px; }
 
 /* Product details under Add to bag (B product page): a card with underline tabs and one panel */
 .plo-tab { position: relative; flex: 0 0 auto; padding: 15px 0 13px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--pl-mute); cursor: pointer; white-space: nowrap; }
-.plo-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--pl-navy); transform: scaleX(0); transition: transform var(--pl-dur-2) ease; }
+.plo-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--pl-navy); transform: scaleX(0); transition: transform var(--pl-dur-2) var(--pl-ease-out); }
 .plo-tab:hover { color: var(--pl-navy); }
 .plo-tab.is-on { color: var(--pl-navy); }
 .plo-tab.is-on::after { transform: scaleX(1); }
 /* Phones: every tab visible as a 3-across grid of chips on a soft tray; the active one is navy. */
 @media (max-width: 1023px) {
-.plo-tab { padding: 9px 4px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(8, 29, 72, .1); font-size: 13px; text-align: center; overflow: hidden; text-overflow: ellipsis; transition: background var(--pl-dur-2) ease, color var(--pl-dur-2) ease, box-shadow var(--pl-dur-2) ease, transform var(--pl-dur-1) ease; }
+.plo-tab { padding: 9px 4px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(8, 29, 72, .1); font-size: 13px; text-align: center; overflow: hidden; text-overflow: ellipsis; transition: background var(--pl-dur-2) ease, color var(--pl-dur-2) ease, box-shadow var(--pl-dur-2) ease, transform var(--pl-dur-1) var(--pl-ease-out); }
 .plo-tab::after { display: none; }
-.plo-tab:active { transform: scale(.97); }
 .plo-tab.is-on { background: var(--pl-navy); color: #fff; box-shadow: 0 2px 0 var(--pl-yellow); }
 }
 .plo-pan { padding: 16px 18px 18px; font-size: 14px; line-height: 1.6; color: rgba(8, 29, 72, .8); max-height: 280px; overflow-y: auto; animation: plo-pan-in var(--pl-dur-2) ease; }
@@ -781,7 +779,7 @@ body .pl .plo-sticky .plo-btn { padding: 0 14px; font-size: 13px; }
 
 /* Category tiles with a full-bleed photo (backdrop = tile colour) */
 .pl-skin-b .plo-cat--photo { padding: 14px; isolation: isolate; }
-.pl-skin-b .plo-cat--photo .plo-cat__photo { position: absolute; inset: 0; right: auto; bottom: auto; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 85% 50%); mix-blend-mode: normal; transition: transform .5s var(--pl-ease-out); }
+.pl-skin-b .plo-cat--photo .plo-cat__photo { position: absolute; inset: 0; right: auto; bottom: auto; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 85% 50%); mix-blend-mode: normal; transition: transform var(--pl-dur-3) var(--pl-ease-out); }
 @media (hover: hover) { .pl-skin-b .plo-cat--photo:hover .plo-cat__photo { transform: scale(1.05); } }
 .pl-skin-b .plo-cat--photo .plo-cat__n { position: relative; }
 /* Sitewide sale label under the category name (block setting sale_badge, snippets/sale-active). */
@@ -800,7 +798,7 @@ body .pl .plo-sticky .plo-btn { padding: 0 14px; font-size: 13px; }
 .plo-hero__n { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink); opacity: .85; }
 .plo-hero__usps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; margin: 8px 0 0; padding: 0; list-style: none; grid-column: 1 / -1; }
 .plo-hero__usps li { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 900; line-height: 1.2; color: var(--ink); }
-.plo-hero__card { width: 128px; aspect-ratio: 1; border-radius: 20px; overflow: hidden; border: 4px solid #fff; box-shadow: 0 4px 0 var(--pl-navy), 0 12px 24px -12px rgba(8, 29, 72, .5); transform: rotate(4deg); margin: 4px 2px 0 0; animation: plo-card-in .7s var(--pl-ease-pop) both; }
+.plo-hero__card { width: 128px; aspect-ratio: 1; border-radius: 20px; overflow: hidden; border: 4px solid #fff; box-shadow: 0 4px 0 var(--pl-navy), 0 12px 24px -12px rgba(8, 29, 72, .5); transform: rotate(4deg); margin: 4px 2px 0 0; animation: plo-card-in var(--pl-dur-3) var(--pl-ease-out) both; }
 .plo-hero__usps li { animation: plo-usp-in var(--pl-dur-3) var(--pl-ease-out) both; animation-delay: calc(.15s + var(--i, 1) * 60ms); }
 @keyframes plo-usp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .plo-hero--all .plo-hero__copy { grid-column: 1 / -1; }
@@ -905,7 +903,7 @@ body .pl .plo-sticky .plo-btn { padding: 0 14px; font-size: 13px; }
 .plo-why2__usp b { font-size: 20px; }
 .plo-why2__usp span:last-child { font-size: 13px; }
 }
-.plo-why2__usp { transition: transform var(--pl-dur-2) ease, background var(--pl-dur-2) ease; }
+.plo-why2__usp { transition: transform var(--pl-dur-2) var(--pl-ease-out), background var(--pl-dur-2) ease; }
 @media (hover: hover) { .plo-why2__usp:hover { transform: translateY(-3px); background: rgba(255, 255, 255, .12); } }
 
 /* ---------- reels: inline video + pop-up ---------- */
@@ -921,7 +919,7 @@ body .pl .plo-sticky .plo-btn { padding: 0 14px; font-size: 13px; }
 
 /* ---------- Motion: scroll reveal (page transitions live in assets/pl-shell.css) ---------- */
 
-body.pl-body .plo-rv { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .6s var(--pl-ease-out); }
+body.pl-body .plo-rv { opacity: 0; transform: translateY(14px); transition: opacity var(--pl-dur-3) ease, transform var(--pl-dur-3) var(--pl-ease-out); }
 body.pl-body .plo-rv.is-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -933,20 +931,22 @@ body.pl-body .plo-rv { opacity: 1; transform: none; transition: none; }
 /* Photos fade in as they arrive instead of popping (class added by pl-opt.js, never on
    above-the-fold or cached images). */
 .plo-fade { opacity: 0; }
+/* A soft tint sits behind a photo until it arrives, then clears (class added and removed by pl-opt.js). */
+.plo-card__img { transition: background-color var(--pl-dur-3) ease; }
+body.pl-body .plo-card .plo-card__img.is-imgwait { background-color: #F4F3F0; }
 .plo-fade.is-loaded { opacity: 1; transition: opacity var(--pl-dur-3) ease; }
 /* Card photo zooms gently on hover (pointer devices only). */
 @media (hover: hover) {
-.plo-card__img img { transition: transform var(--pl-dur-3) var(--pl-ease-out); }
+.plo-card__img img { transition: transform var(--pl-dur-3) var(--pl-ease-out), opacity var(--pl-dur-3) ease; }
 @media (hover: hover) { .plo-card:hover .plo-card__img img { transform: scale(1.04); } }
 .plo-marquee:hover .plo-marquee__track { animation-play-state: paused; }
 }
-/* "+" press feedback and a spin while adding. */
-.plo-add { transition: transform var(--pl-dur-1) ease, box-shadow var(--pl-dur-1) ease; }
+/* "+" spins while adding. */
 
 .plo-add.is-busy svg { animation: plo-spin .6s linear infinite; }
 @keyframes plo-spin { to { transform: rotate(90deg); } }
 /* "Best value" tag pops once when the size picker comes into view. */
-.plo-size__tag { animation: plo-pop .5s var(--pl-ease-pop) .6s both; }
+.plo-size__tag { animation: plo-pop var(--pl-dur-3) var(--pl-ease-out) .4s both; }
 @keyframes plo-pop { from { transform: translateX(-50%) scale(.4); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
 .plo-fade { opacity: 1; }
@@ -960,7 +960,7 @@ body.pl-body .plo-rv { opacity: 1; transform: none; transition: none; }
 .plo-buy__add[disabled] { justify-content: center; padding: 0 18px; }
 
 /* Gallery counter: only visible while swiping (pl-opt.js adds .is-live). */
-.plo-gal__count { opacity: 0; transform: translateY(-4px); transition: opacity .5s ease, transform .5s ease; }
+.plo-gal__count { opacity: 0; transform: translateY(-4px); transition: opacity var(--pl-dur-3) ease, transform var(--pl-dur-3) var(--pl-ease-out); }
 .plo-gal__count.is-live { opacity: 1; transform: none; transition-duration: var(--pl-dur-1); }
 @media (max-width: 400px) {
 .plo-buy__add { flex-direction: column; justify-content: center; align-items: center; gap: 1px; padding: 0 12px; line-height: 1.1; }
@@ -1110,7 +1110,7 @@ body.template-index .plo-title, body.template-index .plo-px__t, body.template-in
 .pl-skin-b .plo-c3 .plo-card__img { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; padding: 8%; border-radius: 20px; background: #F6F1EA; box-shadow: none; overflow: hidden; }
 .pl-skin-b .plo-c3 .plo-card__img img, .pl-skin-b .plo-c3 .plo-card__img img.is-photo { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transform: none; }
 @media (hover: hover) {
-.pl-skin-b .plo-c3 .plo-card__img img { transition: transform var(--pl-dur-3) var(--pl-ease-out); }
+.pl-skin-b .plo-c3 .plo-card__img img { transition: transform var(--pl-dur-3) var(--pl-ease-out), opacity var(--pl-dur-3) ease; }
 @media (hover: hover) { .pl-skin-b .plo-c3:hover .plo-card__img img { transform: scale(1.04); } }
 }
 .pl-skin-b .plo-c3 .plo-badge { position: absolute; left: 10px; top: 10px; }
@@ -1126,9 +1126,8 @@ body.template-index .plo-title, body.template-index .plo-px__t, body.template-in
 .plo-card__prices { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
 .pl-skin-b .plo-c3 .plo-card__price { font-size: 15px; font-weight: 900; color: var(--pl-navy); line-height: 1.2; }
 .plo-card__was { font-size: 12px; font-weight: 700; color: var(--pl-mute); }
-.pl-skin-b .plo-c3 .plo-c3__add { flex: 0 0 auto; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--pl-navy); box-shadow: none; transition: transform var(--pl-dur-1) ease, background var(--pl-dur-1) ease; }
+.pl-skin-b .plo-c3 .plo-c3__add { flex: 0 0 auto; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--pl-navy); box-shadow: none; }
 .pl-skin-b .plo-c3 .plo-c3__add svg { stroke: #fff; width: 16px; height: 16px; }
-.pl-skin-b .plo-c3 .plo-c3__add:active { transform: scale(.9); }
 @media (hover: hover) {
 .pl-skin-b .plo-c3 .plo-c3__add:hover { background: var(--pl-purple); }
 }
@@ -1218,14 +1217,12 @@ body.pl-skin-b :is(.plo-buy__t, .plo-hero__t, .plo-px__t, .plo-why2__h, .plo-bn_
 /* Flavour names under the swatches: a little larger. */
 /* Add to bag (product form + sticky bar): flat, no 3D drop shadow. */
 .pl-skin-b .plo-buy__add, .pl-skin-b .plo-buy__add:active, .pl-skin-b .plo-sticky .plo-btn, .pl-skin-b .plo-sticky .plo-btn:active { box-shadow: none; }
-.pl-skin-b .plo-buy__add:active, .pl-skin-b .plo-sticky .plo-btn:active { transform: scale(.98); }
 
 /* ==========================================================================
    Consistency pass: flat buttons + selected states (no 3D drop shadows),
    one text-tab style for every range/filter selector, boxed page heroes.
    ========================================================================== */
 .pl-skin-b .plo-btn, .pl-skin-b .plo-btn:active { box-shadow: none; }
-.pl-skin-b .plo-btn:active { transform: scale(.98); }
 .pl-skin-b .plo-size input:checked + span, .pl-skin-b .plo-sizes--units .plo-size input:checked + span { box-shadow: none; }
 
 /* Text tabs everywhere (search filters, Subscribe & Save ranges) — same as Home and Collections. */
@@ -1292,7 +1289,7 @@ body.pl-skin-b :is(.plo-buy__t, .plo-hero__t, .plo-px__t, .plo-why2__h, .plo-bn_
    Wishlist page (sections/plo-wishlist.liquid; cards built by pl-opt.js initWishlist) and
    404 page (sections/plo-404.liquid). Heroes reuse the Contact page (.plo-cnt__*).
    ========================================================================== */
-.plo-wl__card { position: relative; transition: opacity var(--pl-dur-2) ease, transform var(--pl-dur-2) ease; }
+.plo-wl__card { position: relative; transition: opacity var(--pl-dur-2) ease, transform var(--pl-dur-2) var(--pl-ease-out); }
 .plo-wl__card.is-out { opacity: 0; transform: scale(.96); }
 .plo-wl__x { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--pl-navy); cursor: pointer; box-shadow: var(--pl-sh-1); }
 .plo-wl__x:hover { background: var(--pl-navy); color: #fff; }
@@ -1302,7 +1299,7 @@ body.pl-skin-b :is(.plo-buy__t, .plo-hero__t, .plo-px__t, .plo-why2__h, .plo-bn_
 }
 
 /* ---------- Wishlist hearts (snippets/plo-heart; pl-opt.js initHearts) ---------- */
-.plo-heart { position: absolute; z-index: 3; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--pl-navy); cursor: pointer; box-shadow: var(--pl-sh-1); transition: transform var(--pl-dur-1) ease, color var(--pl-dur-1) ease; }
+.plo-heart { position: absolute; z-index: 3; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--pl-navy); cursor: pointer; box-shadow: var(--pl-sh-1); transition: transform var(--pl-dur-1) var(--pl-ease-out), color var(--pl-dur-1) ease; }
 @media (hover: hover) { .plo-heart:hover { transform: scale(1.06); } }
 .plo-heart .plo-heart__f { display: none; }
 .plo-heart.is-on { color: #FF3EB5; }
@@ -1370,7 +1367,7 @@ body.pl-skin-b.template-index #main > .shopify-section:nth-child(n+5) { contain-
 /* Wide category tile (sections/plo-categories, block "wide"): whole row, copy left, packshot right. */
 .plo-cat--wide { grid-column: 1 / -1; isolation: isolate; overflow: hidden; }
 .pl-skin-b .plo-cat--wide { height: 168px; flex-direction: row; align-items: center; justify-content: flex-start; padding: 18px 20px; }
-.pl-skin-b .plo-cat--wide .plo-cat__pack { position: absolute; right: 2%; top: 50%; bottom: auto; width: 46%; height: auto; max-height: 94%; object-fit: contain; object-position: right center; transform: translateY(-50%); mix-blend-mode: multiply; transition: transform .5s var(--pl-ease-out); }
+.pl-skin-b .plo-cat--wide .plo-cat__pack { position: absolute; right: 2%; top: 50%; bottom: auto; width: 46%; height: auto; max-height: 94%; object-fit: contain; object-position: right center; transform: translateY(-50%); mix-blend-mode: multiply; transition: transform var(--pl-dur-3) var(--pl-ease-out); }
 @media (hover: hover) { .pl-skin-b .plo-cat--wide:hover .plo-cat__pack { transform: translateY(-50%) scale(1.04); } }
 .plo-cat__copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: 54%; }
 .plo-cat__tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--pl-red); color: #fff; font-style: normal; font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
@@ -1412,7 +1409,6 @@ body.pl-skin-b.template-index #main > .shopify-section:nth-child(n+5) { contain-
 .pl-skin-b .plo-c3 .plo-c3__cta { display: flex; align-items: center; justify-content: center; width: 100%; height: 42px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--pl-yellow, #FFB600); color: var(--pl-navy); font-family: var(--pl-font); font-size: 13px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
 .pl-skin-b .plo-c3 .plo-c3__cta svg { display: none; }
 @media (hover: hover) { .pl-skin-b .plo-c3 .plo-c3__cta:hover { background: var(--pl-yellow-hover, #F2A900); } }
-.pl-skin-b .plo-c3 .plo-c3__cta:active { transform: scale(.97); }
 .pl-skin-b .plo-c3 .plo-c3__cta.is-busy { opacity: .6; }
 .pl-skin-b .plo-c3 .plo-c3__cta.is-added .plo-c3__cta-t { font-size: 0; }
 .pl-skin-b .plo-c3 .plo-c3__cta.is-added .plo-c3__cta-t::after { content: "Added \2713"; font-size: 13px; }

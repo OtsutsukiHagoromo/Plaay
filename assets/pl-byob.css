@@ -162,7 +162,7 @@
 .pl .pl-byob__count.is-full { color: var(--pl-green); }
 .pl .pl-byob__total { font-size: var(--pl-t4); font-weight: 900; color: var(--pl-navy); white-space: nowrap; }
 .pl .pl-byob__track { height: 4px; border-radius: 999px; background: var(--pl-line); overflow: hidden; }
-.pl .pl-byob__fill { display: block; height: 100%; border-radius: 999px; background: var(--pl-yellow); transition: width .2s ease; }
+.pl .pl-byob__fill { display: block; height: 100%; border-radius: 999px; background: var(--pl-yellow); transition: width var(--pl-dur-2) var(--pl-ease-out); }
 .pl .pl-byob__bar .pl-byob__add { flex: 0 0 auto; min-width: 150px; white-space: nowrap; }
 .pl .pl-byob__add:disabled { opacity: .45; cursor: not-allowed; }
 

@@ -135,7 +135,7 @@ cart-drawer { display: block !important; }
 .plaay-upsell-card__title:hover { opacity: 0.72; }
 .plaay-upsell-card__price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-top: auto; }
 .plaay-upsell-card__price { font-size: 18px; line-height: 1; color: var(--plaay-navy); }
-.plaay-upsell-card__btn { width: 100%; min-height: 42px; padding: 10px 12px; background: rgb(244, 246, 251); border: 1px solid rgb(var(--plaay-navy-rgb) / 0.14); border-radius: 10px; cursor: pointer; letter-spacing: 0.06em; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.plaay-upsell-card__btn { width: 100%; min-height: 42px; padding: 10px 12px; background: rgb(244, 246, 251); border: 1px solid rgb(var(--plaay-navy-rgb) / 0.14); border-radius: 10px; cursor: pointer; letter-spacing: 0.06em; transition: background var(--pl-dur-1) ease, color var(--pl-dur-1) ease, border-color var(--pl-dur-1) ease; }
 .plaay-upsell-card__btn:hover { background: var(--plaay-navy); border-color: var(--plaay-navy); color: var(--plaay-yellow); }
 @media (min-width: 768px) {
 .plaay-upsell-card { width: 220px; flex-basis: 220px; }
@@ -160,7 +160,7 @@ cart-drawer { display: block !important; }
 .plaay-tier-bar__msg { font-size: 12.5px; color: var(--plaay-navy); margin: 0px 0px 8px; line-height: 1.4; font-family: var(--font-walsheim-regular, inherit); }
 .plaay-tier-bar__msg strong { font-family: var(--font-walsheim-bold, inherit); }
 .plaay-tier-bar__track { height: 7px; background: rgb(var(--plaay-navy-rgb) / 0.1); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
-.plaay-tier-bar__fill { height: 100%; background: var(--plaay-yellow); border-radius: 999px; transition: width 0.4s; min-width: 4px; }
+.plaay-tier-bar__fill { height: 100%; background: var(--plaay-yellow); border-radius: 999px; transition: width var(--pl-dur-3) var(--pl-ease-out); min-width: 4px; }
 @keyframes plaayTierGiftUnlock { 
   0% { transform: scale(0.98); opacity: 0.85; }
   35% { transform: scale(1.02); opacity: 1; }
@@ -179,16 +179,16 @@ cart-drawer { display: block !important; }
   100% { opacity: 0; transform: translate3d(var(--confetti-x, 0), var(--confetti-y, 180px), 0) rotate(var(--confetti-rotate, 180deg)) scale(1); }
 }
 .plaay-discount-wrap { margin-bottom: 10px; }
-.plaay-discount-toggle { display: flex; align-items: center; gap: 6px; background: none; border: none; padding: 0px; cursor: pointer; color: rgb(var(--plaay-navy-rgb) / 0.6); font-size: 12px; letter-spacing: 0.02em; width: 100%; text-align: left; transition: color 0.15s; }
+.plaay-discount-toggle { display: flex; align-items: center; gap: 6px; background: none; border: none; padding: 0px; cursor: pointer; color: rgb(var(--plaay-navy-rgb) / 0.6); font-size: 12px; letter-spacing: 0.02em; width: 100%; text-align: left; transition: color var(--pl-dur-1) ease; }
 .plaay-discount-toggle:hover { color: var(--plaay-navy); }
-.plaay-discount-chevron { margin-left: auto; transition: transform 0.2s; }
-.plaay-discount-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s; overflow: hidden; }
+.plaay-discount-chevron { margin-left: auto; transition: transform var(--pl-dur-2) var(--pl-ease-out); }
+.plaay-discount-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--pl-dur-2) var(--pl-ease-out); overflow: hidden; }
 .plaay-discount-body > * { overflow: hidden; }
 .plaay-discount-row { display: flex; gap: 8px; padding-top: 10px; }
-.plaay-discount-input { flex: 1 1 0%; height: 40px; border: 1.5px solid rgb(var(--plaay-navy-rgb) / 0.2); border-radius: 8px; padding: 0px 12px; font-size: 13px; color: var(--plaay-navy); background: rgb(255, 255, 255); outline: none; transition: border-color 0.15s; }
+.plaay-discount-input { flex: 1 1 0%; height: 40px; border: 1.5px solid rgb(var(--plaay-navy-rgb) / 0.2); border-radius: 8px; padding: 0px 12px; font-size: 13px; color: var(--plaay-navy); background: rgb(255, 255, 255); outline: none; transition: border-color var(--pl-dur-1) ease; }
 .plaay-discount-input:focus { border-color: var(--plaay-navy); }
 .plaay-discount-input::placeholder { color: rgb(var(--plaay-navy-rgb) / 0.35); }
-.plaay-discount-apply-btn { height: 40px; padding: 0px 16px; background: var(--plaay-navy); color: var(--plaay-yellow); border: none; border-radius: 8px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+.plaay-discount-apply-btn { height: 40px; padding: 0px 16px; background: var(--plaay-navy); color: var(--plaay-yellow); border: none; border-radius: 8px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background var(--pl-dur-1) ease, color var(--pl-dur-1) ease; }
 .plaay-discount-apply-btn:hover { background: var(--plaay-yellow); color: var(--plaay-navy); }
 .plaay-discount-msg { font-size: 11px; margin-top: 6px; min-height: 16px; color: rgb(var(--plaay-navy-rgb) / 0.6); }
 .plaay-discount-wrap { margin-bottom: 6px; }
@@ -238,7 +238,7 @@ main input, main select, main textarea { font-size: 16px; }
 .footer-brand-info, .footer-brand-info div, .footer-brand-info p, footer li, footer li a, .footer-newsletter label.field__label, .footer-newsletter .field input { font-size: 13px; }
 }
 .header__icon--cart { flex-shrink: 0; }
-.plaay-wa-float { position: fixed; right: 18px; bottom: 18px; width: 56px; height: 56px; background: rgb(37, 211, 102); border-radius: 999px; display: flex; align-items: center; justify-content: center; box-shadow: rgba(0, 0, 0, 0.18) 0px 10px 25px; z-index: 9999; transition: transform 0.15s, box-shadow 0.15s; }
+.plaay-wa-float { position: fixed; right: 18px; bottom: 18px; width: 56px; height: 56px; background: rgb(37, 211, 102); border-radius: 999px; display: flex; align-items: center; justify-content: center; box-shadow: rgba(0, 0, 0, 0.18) 0px 10px 25px; z-index: 9999; transition: transform var(--pl-dur-1) var(--pl-ease-out), box-shadow var(--pl-dur-1) ease; }
 .plaay-wa-float:hover { transform: translateY(-2px); box-shadow: rgba(0, 0, 0, 0.22) 0px 14px 30px; }
 .plaay-wa-icon { width: 28px; height: 28px; display: block; }
 @media (max-width: 768px) {
