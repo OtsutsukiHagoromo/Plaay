@@ -30,6 +30,8 @@ body.pl-has-tabbar { padding-bottom: calc(var(--pl-tabbar-h) + env(safe-area-ins
 body.pl-has-tabbar { padding-bottom: 0; }
 }
 body.pl-lock { overflow: hidden; }
+/* While a panel is open (menu, search, account, bag, filter), nothing floats over it: the WhatsApp button and Klaviyo's offer tab. */
+body:is(.pl-lock, .pl-drawer-open, :has(.plo-pop--filter[open])) :is(.plaay-wa-float, [class*="kl-teaser-"]) { visibility: hidden !important; pointer-events: none !important; }
 
 /* ---------- announcement ---------- */
 .pl-ann { background: var(--pl-navy); color: var(--pl-cream); }
