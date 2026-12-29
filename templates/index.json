@@ -611,11 +611,11 @@
     "sale_strip": {
       "type": "plo-sale-strip",
       "settings": {
-        "status": "off",
+        "status": "live",
         "starts": "2026-12-16 00:00",
-        "ends": "2026-12-28 00:00",
+        "ends": "2027-01-01 00:00",
         "label": "",
-        "headline": "CHRISTMAS SALE EXTENDED · 25% OFF ORDERS ABOVE AED 199 · TILL 27 DEC",
+        "headline": "CHRISTMAS SALE EXTENDED · 25% OFF ORDERS ABOVE AED 199 · TILL 31 DEC",
         "small_print": "",
         "link": "shopify://collections/shop-all",
         "tilt": false,
