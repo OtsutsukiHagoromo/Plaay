@@ -33,7 +33,8 @@
       {%- assign p = all_products[h] -%}
       {%- if p == blank or p.available == false -%}{%- continue -%}{%- endif -%}
       {%- assign shown = shown | plus: 1 -%}
-      {%- if p.handle != 'build-your-own-mix' and p.selected_or_first_available_variant.price >= remaining_fils -%}{%- assign reaches = true -%}{%- endif -%}
+      {%- capture is_bogo -%}{%- render 'sale-bogo', handle: p.handle -%}{%- endcapture -%}
+      {%- unless is_bogo contains '1' -%}{%- if p.handle != 'build-your-own-mix' and p.selected_or_first_available_variant.price >= remaining_fils -%}{%- assign reaches = true -%}{%- endif -%}{%- endunless -%}
       {%- render 'cart-recommendations-item', product: p -%}
     {%- endfor -%}
   {%- endcapture -%}

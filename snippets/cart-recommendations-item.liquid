@@ -2,6 +2,7 @@
   # The price shown is the price of the pack the button adds.
   assign rv = product.selected_or_first_available_variant
 -%}
+{%- capture is_bogo -%}{%- render 'sale-bogo', handle: product.handle -%}{%- endcapture -%}
 <div
   class="plaay-upsell-card flex-shrink-0"
   data-cart-recommendation-item
@@ -20,6 +21,7 @@
         <span class="plaay-upsell-card__compare font-walsheim-bold">{%- render 'plaay-aed', fils: rv.compare_at_price -%}</span>
       {% endif %}
       <span class="plaay-upsell-card__price font-walsheim-bold text-dark-blue">{%- render 'plaay-aed', fils: rv.price -%}</span>
+      {%- if is_bogo contains '1' -%}<span class="pl-upsell__line pl-upsell__line--bogo">Buy 1 Get 1 Free</span>{%- endif -%}
     </div>
 
     {%- if product.handle == 'build-your-own-mix' or product.template_suffix contains 'byob' -%}

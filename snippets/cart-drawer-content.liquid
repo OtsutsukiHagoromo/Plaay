@@ -201,7 +201,8 @@
           Next-reward preview: up to 3 products to reach the next reward. First the ones that close the
           gap on their own (the cheapest, then what goes with the bag, then the rest by price); if nothing
           does, what goes with the bag, then the priciest. Prices are those of the pack that "+" adds.
-          Not already in the bag, available, no gift, no Build Your Own Mix (it needs 6+ pieces).
+          Not already in the bag, available, no gift, no Build Your Own Mix (it needs 6+ pieces), and no
+          Buy 1 Get 1 product while a sale runs (those don't count toward the sale minimum).
           Taps add through assets/pl-cart.js ([data-pl-gap-add]).
         endcomment
         assign in_bag = ''
@@ -224,6 +225,9 @@
           assign pid = '|' | append: pr.handle | append: '|'
           assign pv_price = pr.selected_or_first_available_variant.price
           if pr.available == false or bag_key contains pid or pv_price == 0 or pr.handle contains 'gift' or pr.handle == 'build-your-own-mix'
+            continue
+          endif
+          if threshold_sale and bogo_l contains pr.handle
             continue
           endif
           if pv_price >= remaining_fils

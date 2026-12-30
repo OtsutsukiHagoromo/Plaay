@@ -23,6 +23,7 @@
     {%- if p == blank or p.available == false -%}{%- continue -%}{%- endif -%}
     {%- assign pv = p.selected_or_first_available_variant -%}
     {%- assign shown = shown | plus: 1 -%}
+    {%- capture is_bogo -%}{%- render 'sale-bogo', handle: p.handle -%}{%- endcapture -%}
     {%- capture gk -%}{%- render 'plo-photo-key', handle: p.handle -%}{%- endcapture -%}{%- assign gk = gk | strip -%}
     <li class="plo-gw__i plo-tile">
       <a class="plo-gw__pic" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
@@ -33,7 +34,7 @@
         <a href="{{ p.url }}">{{ p.title | escape }}</a>
         <small>
           {%- if p.handle == 'build-your-own-mix' -%}Pick any 6 or more
-          {%- else -%}{%- unless p.has_only_default_variant -%}{{ pv.title | downcase | replace: ' x ', ' × ' | escape }} · {% endunless -%}{%- render 'plaay-aed', fils: pv.price -%}{%- endif -%}
+          {%- else -%}{%- unless p.has_only_default_variant -%}{{ pv.title | downcase | replace: ' x ', ' × ' | escape }} · {% endunless -%}{%- render 'plaay-aed', fils: pv.price -%}{%- if is_bogo contains '1' %} · <b>Buy 1 Get 1 Free</b>{%- endif -%}{%- endif -%}
         </small>
       </span>
       {%- if p.handle == 'build-your-own-mix' -%}

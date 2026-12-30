@@ -23,6 +23,9 @@ minimum) so you can see the discount working once the sale has started.
 
 Options:
 - `--bogo handle1,handle2`: adds a Buy 1 Get 1 on those products, same dates.
+  When the sale is a % off everything, first limit that discount to a collection without the Buy 1 Get 1
+  products and let it combine with product discounts; otherwise shoppers get only one of the two offers
+  (collection `xmas25-excl-cheesecake` is set up this way for Christmas 2026).
 - `--update <discount id>`: change an existing discount (e.g. extend it) instead of creating one.
 - `--theme-only`: only the site side (when the discount is made by hand).
 - `--off --apply --push`: after a sale, clear the leftover settings.
