@@ -45,3 +45,19 @@ test('takes Build Your Own Mix off Google and Meta only', async () => {
   assert.deepEqual(r.changed, ['Google & YouTube', 'Facebook & Instagram']);
   assert.deepEqual(r.after.channels.filter((c) => c.published).map((c) => c.name), ['Online Store', 'Shop']);
 });
+
+test('timed Express pause: only a future time within 31 days', async () => {
+  const { pauseExpressUntil } = await import('../lib/ops.js');
+  const set = [];
+  const d = { cfg: { express: { paused: false, checkout: 'on', holidays: [] } }, shopify: { async graphql(q, v) {
+    if (q.includes('shop { id }')) return { shop: { id: 'S' } };
+    if (q.includes('metafieldsSet')) { set.push(...v.m.map((m) => [m.key, m.value])); return { metafieldsSet: { userErrors: [] } }; }
+    if (q.includes('pausedUntil')) { const pu = set.filter(([k]) => k === 'paused_until').pop(); return { shop: { paused: { value: 'false' }, checkout: { value: 'on' }, holidays: null, pausedUntil: pu ? { value: pu[1] } : null } }; }
+    throw new Error(q);
+  } } };
+  const now = Date.parse('2026-12-30T08:00:00Z');
+  assert.ok((await pauseExpressUntil(d, '2026-12-29T00:00:00Z', now)).error);
+  assert.ok((await pauseExpressUntil(d, '2027-03-01T00:00:00Z', now)).error);
+  await pauseExpressUntil(d, '2027-01-02T00:00:00+04:00', now);
+  assert.deepEqual(set.slice(-2), [['paused', 'false'], ['paused_until', '2027-01-01T20:00:00.000Z']]);
+});

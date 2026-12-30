@@ -5,6 +5,7 @@
 // create the /plaaynow redirect if it doesn't exist yet. It never edits or deletes anything.
 import crypto from 'node:crypto';
 import { listAutomaticDiscounts } from './promos.js';
+import { forgetSettings, liveSettings, setSetting } from './express-admin.js';
 
 export const PLAAYNOW_PATH = '/plaaynow';
 export const PLAAYNOW_TARGET = '/?utm_source=packaging&utm_medium=qr&utm_campaign=plaaynow';
@@ -68,7 +69,19 @@ export async function unpublishByobFromAds(shopify) {
   return { changed: off.map((c) => c.name), errors, after: await byobChannels(shopify) };
 }
 
-// GET /api/ops?key=...&op=status|create-plaaynow-redirect|byob-channels|byob-off-ads
+// Pause Express (website and checkout) until a set time, after which it comes back by itself.
+// Only a future time within 31 days is accepted.
+export async function pauseExpressUntil(d, untilText, now = Date.now()) {
+  const until = Date.parse(untilText || '');
+  if (!Number.isFinite(until) || until <= now || until > now + 31 * 86400e3) return { error: 'until must be a time in the next 31 days, e.g. 2027-01-02T00:00:00+04:00' };
+  await setSetting(d.shopify, 'paused', false);
+  await setSetting(d.shopify, 'paused_until', new Date(until).toISOString());
+  forgetSettings();
+  const s = await liveSettings(d);
+  return { paused: s.paused, pausedUntil: s.pausedUntil };
+}
+
+// GET /api/ops?key=...&op=status|create-plaaynow-redirect|byob-channels|byob-off-ads|express-pause-until&until=ISO|express-settings
 export async function handleOps(request, d, env = process.env) {
   const url = new URL(request.url);
   if (!env.OPS_KEY || !same(url.searchParams.get('key') || '', env.OPS_KEY)) return new Response('Not found', { status: 404 });
@@ -80,6 +93,8 @@ export async function handleOps(request, d, env = process.env) {
     }
     if (op === 'create-plaaynow-redirect') return Response.json(await createPlaaynowRedirect(d.shopify));
     if (op === 'byob-channels') return Response.json(await byobChannels(d.shopify));
+    if (op === 'express-pause-until') return Response.json(await pauseExpressUntil(d, url.searchParams.get('until')));
+    if (op === 'express-settings') { forgetSettings(); const s = await liveSettings(d); return Response.json({ paused: s.paused, pausedUntil: s.pausedUntil, checkout: s.checkout, holidays: s.holidays, expressMaxKm: s.expressMaxKm }); }
     if (op === 'byob-off-ads') return Response.json(await unpublishByobFromAds(d.shopify));
     return Response.json({ error: 'unknown op' }, { status: 400 });
   } catch (e) {
